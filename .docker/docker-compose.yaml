@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: CineBook
+      MYSQL_USER: sacha
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3308:3306"
+  #    volumes:
+  #      - mysql_data:/var/lib/mysql
+  #
+  #volumes:
+  #  mysql_data:
+  consul:
+    image: hashicorp/consul:1.17
+    container_name: consul
+    ports:
+      - "8500:8500"
+    command: "agent -dev -client=0.0.0.0"
+    healthcheck:
+      test: "curl --fail --silent localhost:8500/v1/status/leader | grep . || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    #    depends_on:
+    #      configserver:
+    #        condition: service_healthy
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
+networks:
+  cinebook:

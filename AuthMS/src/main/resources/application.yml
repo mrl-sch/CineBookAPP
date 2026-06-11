@@ -1,0 +1,26 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: "healthcare"
+
+  datasource:
+    url: jdbc:mysql://localhost:3308/CineBook
+    username: root
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      mode: always
+
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        health-check-path: /actuator/health
+        health-check-interval: 15s
