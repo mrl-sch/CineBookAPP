@@ -2,9 +2,7 @@ package mrl_sch.AuthMS.controller;
 
 import mrl_sch.AuthMS.model.User;
 import mrl_sch.AuthMS.repository.UserRepository;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class UserController {
@@ -15,6 +13,16 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    @PostMapping("/user")
-    public User create(@RequestBody User user){return userRepository.save(user);}
+//    @PostMapping("/user")
+//    public User testCreate(@RequestBody User user){return userRepository.save(user);}
+
+    @PostMapping("/api/createUser")
+    public User create(@RequestBody User user){
+        return userRepository.save(user);
+    }
+
+    @GetMapping("/api/findUserByEmail")
+    public User findUserByUsername(@RequestParam String email){
+        return  userRepository.findUserByEmail(email).get();
+    }
 }

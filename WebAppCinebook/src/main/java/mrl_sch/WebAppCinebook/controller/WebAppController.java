@@ -1,0 +1,79 @@
+package mrl_sch.WebAppCinebook.controller;
+
+import mrl_sch.WebAppCinebook.model.User;
+import mrl_sch.WebAppCinebook.service.impl.UserServiceImpl;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
+public class WebAppController {
+
+    private final UserServiceImpl userService;
+    public static final String USER_LOGIN = "email";
+
+    public WebAppController(UserServiceImpl userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/")
+    public String getindexPage(Model model, @AuthenticationPrincipal UserDetails userDetails){
+        String username = userDetails.getUsername();
+        model.addAttribute(USER_LOGIN, username);
+        model.addAttribute("username", username);
+        return "index";
+    }
+
+    @GetMapping("/login")
+    public String getLoginPage() {
+        return "signin";
+    }
+
+    @PostMapping("/signup")
+    public String createUser(@ModelAttribute User user){
+        userService.register(user);
+        return "index";
+    }
+}
+
+//package mrl_sch.WebAppCinebook.controller;
+//
+//import mrl_sch.WebAppCinebook.model.User;
+//import mrl_sch.WebAppCinebook.service.impl.UserServiceImpl;
+//import org.springframework.stereotype.Controller;
+//import org.springframework.ui.Model;
+//import org.springframework.web.bind.annotation.GetMapping;
+//import org.springframework.web.bind.annotation.PostMapping;
+//import org.springframework.web.bind.annotation.ModelAttribute;
+//
+//@Controller
+//public class WebAppController {
+//
+//    private final UserServiceImpl userService;
+//
+//    public WebAppController(UserServiceImpl userService) {
+//        this.userService = userService;
+//    }
+//
+//    @GetMapping("/")
+//    public String getindexPage() {
+//        return "index";
+//    }
+//
+//    @GetMapping("/login")
+//    public String getLoginPage(Model model) {
+//        model.addAttribute("user", new User());
+//        return "signin";
+//    }
+//
+//    @PostMapping("/signup")
+//    public String createUser(@ModelAttribute User user) {
+//        System.out.println(">>> EMAIL: " + user.getEmail());
+//        userService.register(user);
+//        return "redirect:/login";
+//    }
+//}
