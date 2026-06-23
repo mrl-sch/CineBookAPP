@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Chinese Zodiac Reservations</title>
+    <style>
+        :root {
+            --light-gray: #f5f7fa;
+            --medium-gray: #e0e3eb;
+            --dark-gray: #8a91a2;
+            --light-blue: #7DB9F6;
+            --medium-blue: #3489e0;
+            --dark-blue: #1a5276;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--light-blue);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        #hero {
+            background-color: var(--light-gray);
+            padding: 120px 40px;
+            text-align: center;
+        }
+        
+        #hero h1 {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: var(--dark-blue);
+            line-height: 1.2;
+        }
+        
+        #hero p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--light-blue);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: var(--medium-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Features Section */
+        #features {
+            padding: 80px 40px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 60px;
+            color: var(--dark-blue);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+        
+        .feature-card h2 {
+            color: var(--medium-blue);
+            margin-bottom: 20px;
+        }
+        
+        /* How it works */
+        #how-it-works {
+            background-color: var(--medium-gray);
+            padding: 80px 40px;
+        }
+        
+        #how-it-works h2 {
+            color: var(--dark-blue);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .step {
+            text-align: center;
+            width: 30%;
+            position: relative;
+        }
+        
+        .step-number {
+            background-color: var(--light-blue);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-weight: bold;
+            position: absolute;
+            left: -125px;
+        }
+        
+        /* Groups Section */
+        #groups {
+            padding: 80px 40px;
+        }
+        
+        .group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .group-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+        
+        .group-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* CTA Section */
+        #cta {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+        }
+        
+        #cta h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        #cta p {
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--medium-gray);
+            padding: 50px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+        }
+        
+        footer a {
+            color: var(--light-blue);
+            text-decoration: none;
+            margin: 0 20px;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--medium-blue);
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .steps { flex-direction: column; }
+            
+            .step { 
+                width: 100%;
+                margin-bottom: 40px;
+            }
+            
+            .step:nth-child(2) .step-number {
+                left: -150px;
+            }
+            
+            .step:nth-child(3) .step-number {
+                left: -70px;
+            }
+            
+            nav { padding: 15px; }
+            
+            #hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            #features, #how-it-works {
+                padding: 40px 20px;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" id="close-menu">X</a>
+            <div class="logo">Cinebook</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#groups">Groups Available</a></li>
+            </ul>
+            <div class="hamburger" id="menu-toggle">&#9776;</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <h1>Reserve Your Perfect Chinese Zodiac Experience</h1>
+            <p>Cinebook makes it easy to book exclusive Path and other group experiences with Chinese astrological precision.</p>
+            <a href="#cta" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Cinebook?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h2>Exclusive Experiences</h2>
+                    <p>Access unique Path experiences and other Chinese astrology-related groups not available anywhere else.</p>
+                </div>
+                <div class="feature-card">
+                    <h2>Seamless Booking</h2>
+                    <p>No more complicated processes or long waiting lists. Book with just a few clicks.</p>
+                </div>
+                <div class="feature-card">
+                    <h2>Personalized Matches</h2>
+                    <p>We match you with groups based on your zodiac sign to ensure the perfect fit for your energy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How Cinebook Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Create your account and tell us about yourself including your Chinese birth chart or date of interest</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Browse available Path groups or other Chinese-inspired gatherings based on your astrological profile</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Select your preferred date and time slot, then secure with our easy payment system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Groups Section -->
+    <section id="groups">
+        <div class="container">
+            <h2 class="section-title">Groups Available Right Now</h2>
+            <div class="group-grid">
+                <div class="group-card">
+                    <p id="price">From $49</p>
+                    <h3>The Tiger Path</h3>
+                    <p>A dynamic group experience with energetic and determined participants who thrive on challenges.</p>
+                </div>
+                <div class="group-card">
+                    <p id="price">From $45</p>
+                    <h3>The Oxen's Burden</h3>
+                    <p>A grounded, practical session for those who value tradition and hard work in their group.</p>
+                </div>
+                <div class="group-card">
+                    <p id="price">From $39</p>
+                    <h3>Snake Charmers Circle</h3>
+                    <p>A mysterious gathering for those seeking spiritual connection and celestial insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="container">
+            <h2>Ready to Find Your Perfect Path?</h2>
+            <p>Select your ideal Chinese astrological group and book your unique experience today</p>
+            <a href="#" class="btn">Create Account & Book Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Cinebook - The Premier Destination for Chinese Zodiac Group Reservations</p>
+            <ul class="footer-links">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Make the page responsive for mobile devices
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.style.display = 'flex';
+            
+            // Show mobile menu
+            const style = document.createElement('style');
+            style.textContent = `
+                .mobile-menu.show {
+                    display: block;
+                }
+                
+                #hero h1 {
+                    font-size: 24px !important;
+                }
+                
+                .section-title {
+                    font-size: 28px !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Show/hide menu
+            if (navLinks.style.display === 'none') {
+                navLinks.style.display = 'flex';
+            } else if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            }
+        });
+        
+        // Close menu when clicking X or on links
+        const closeBtn = document.getElementById('close-btn');
+        
+        // Initialize menu state if needed
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            // Add any necessary CSS for mobile menu initialization
+            
+            if (!window.matchMedia('(min-width: 768px)').matches) {
+                menuToggle.style.display = 'block';
+                navLinks.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

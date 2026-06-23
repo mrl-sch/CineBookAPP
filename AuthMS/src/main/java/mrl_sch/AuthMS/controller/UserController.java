@@ -22,7 +22,12 @@ public class UserController {
     }
 
     @GetMapping("/api/findUserByEmail")
-    public User findUserByUsername(@RequestParam String email){
+    public User findUserByEmail(@RequestParam String email){
         return  userRepository.findUserByEmail(email).get();
+    }
+
+    @DeleteMapping("/api/deleteUser")
+    public void delete(@PathVariable Long id){
+        userRepository.deleteById(id);
     }
 }

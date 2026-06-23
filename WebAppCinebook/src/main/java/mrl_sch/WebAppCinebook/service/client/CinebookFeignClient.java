@@ -15,5 +15,5 @@ public interface CinebookFeignClient {
     public ResponseEntity<String> createUser(User user);
 
     @GetMapping(value = "/api/findUserByEmail",consumes = "application/json")
-    public ResponseEntity<User> findUserByUsername(@RequestParam String email);
+    public ResponseEntity<User> findUserByEmail(@RequestParam String email);
 }

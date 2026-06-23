@@ -25,6 +25,7 @@ public class Config {
         http.authorizeHttpRequests(request -> request.requestMatchers( "/logincss.css", "/signin.html", "/signup").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form.loginPage("/login")
+                        .usernameParameter("email")
                         .defaultSuccessUrl("/", true)
                         .permitAll())
                 .logout(LogoutConfigurer::permitAll);

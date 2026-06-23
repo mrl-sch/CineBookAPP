@@ -33,6 +33,6 @@ public class UserServiceImpl implements IUserService{
 
     @Override
     public User findByEmail(String email) {
-        return cinebookFeignClient.findUserByUsername(email).getBody();
+        return cinebookFeignClient.findUserByEmail(email).getBody();
     }
 }
