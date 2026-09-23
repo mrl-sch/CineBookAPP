@@ -2,7 +2,7 @@ server:
   port: 8085
 spring:
   application:
-    name: "healthcare"
+    name: "AuthMS"
 
   datasource:
     url: jdbc:mysql://localhost:3308/CineBook
@@ -14,7 +14,7 @@ spring:
       ddl-auto: create-drop
   sql:
     init:
-      mode: always
+      mode: never
 
   cloud:
     consul:

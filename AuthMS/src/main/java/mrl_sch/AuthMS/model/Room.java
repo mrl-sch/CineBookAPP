@@ -19,6 +19,6 @@ public class Room {
     private Integer capacity;
 
     @ManyToOne
-    @JoinColumn(name = "cinema_id")
+    @JoinColumn(name = "cinema_id", nullable = false)
     private Cinema cinema;
 }

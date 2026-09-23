@@ -9,7 +9,6 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -19,18 +18,26 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity
 public class Config {
 
+    private final CustomUserDetailsServices customUserDetailsServices;
+
+    public Config(CustomUserDetailsServices customUserDetailsServices) {
+        this.customUserDetailsServices = customUserDetailsServices;
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http.authorizeHttpRequests(request -> request.requestMatchers( "/logincss.css", "/signin.html", "/signup").permitAll()
+        http.authorizeHttpRequests(request -> request
+                        .requestMatchers("/logincss.css", "/signin.html", "/signup").permitAll()
                         .anyRequest().authenticated())
-                .formLogin(form -> form.loginPage("/login")
+                .formLogin(form -> form
+                        .loginPage("/login")
                         .usernameParameter("email")
                         .defaultSuccessUrl("/", true)
                         .permitAll())
                 .logout(LogoutConfigurer::permitAll);
-        return http.build();
 
+        return http.build();
     }
 
     @Bean
@@ -39,15 +46,15 @@ public class Config {
     }
 
     @Bean
-    public UserDetailsService userDetailsService() {
-        return new CustomUserDetailsServices();
-    }
-
-    @Bean
     public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
-        AuthenticationManagerBuilder authenticationManagerBuilder = http.getSharedObject(AuthenticationManagerBuilder.class);
-        authenticationManagerBuilder.userDetailsService(userDetailsService()).passwordEncoder(passwordEncoder());
-        return authenticationManagerBuilder.build();
 
+        AuthenticationManagerBuilder builder =
+                http.getSharedObject(AuthenticationManagerBuilder.class);
+
+        builder
+                .userDetailsService(customUserDetailsServices)
+                .passwordEncoder(passwordEncoder());
+
+        return builder.build();
     }
 }

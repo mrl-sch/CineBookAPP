@@ -14,7 +14,7 @@
 			<div class="signup">
 				<form th:action="@{/signup}" th:object="${user}" method="post">
 					<label for="chk" aria-hidden="true">Sign up</label>
-<!--					<input type="text" name="username" placeholder="User name" required="">-->
+					<input type="text" name="name" placeholder="Name" required="">
 					<input type="email" name="email" placeholder="Email" required="">
 					<input type="password" name="password" placeholder="Password" required="">
 					<button type="submit">Sign up</button>

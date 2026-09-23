@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 public interface CinebookFeignClient {
 
     @PostMapping (value = "/api/createUser", consumes = "application/json")
-    public ResponseEntity<String> createUser(User user);
+    public ResponseEntity<User> createUser(@RequestBody User user);
 
     @GetMapping(value = "/api/findUserByEmail",consumes = "application/json")
     public ResponseEntity<User> findUserByEmail(@RequestParam String email);

@@ -9,7 +9,14 @@ import lombok.*;
 @NoArgsConstructor
 public class User {
     private Long id;
+    private String name;
     private String email;
     private String password;
-    private String role;
+    private Role role;
+
+    public enum Role {
+        SUPER_ADMIN,
+        ADMIN_CINEMA,
+        USER
+    }
 }

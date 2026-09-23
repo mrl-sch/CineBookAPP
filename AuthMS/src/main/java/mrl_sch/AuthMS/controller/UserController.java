@@ -2,15 +2,19 @@ package mrl_sch.AuthMS.controller;
 
 import mrl_sch.AuthMS.model.User;
 import mrl_sch.AuthMS.repository.UserRepository;
+import mrl_sch.AuthMS.service.UserService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class UserController {
 
-    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public UserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
 //    @PostMapping("/user")
@@ -18,16 +22,35 @@ public class UserController {
 
     @PostMapping("/api/createUser")
     public User create(@RequestBody User user){
-        return userRepository.save(user);
+        return userService.save(user);
     }
+
+//    @GetMapping("/api/findUserByEmail")
+//    public User findUserByEmail(@RequestParam String email) {
+//        return userService.findByEmail(email)
+//                .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
+//    }
 
     @GetMapping("/api/findUserByEmail")
-    public User findUserByEmail(@RequestParam String email){
-        return  userRepository.findUserByEmail(email).get();
+    public ResponseEntity<User> findUserByEmail(@RequestParam String email) {
+        return userService.findByEmail(email)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping("/api/deleteUser")
+    @GetMapping("/api/users")
+    public List<User> findAll() {
+        return userService.findAll();
+    }
+
+    @GetMapping("/api/user/{id}")
+    public User findById(@PathVariable Long id) {
+        return userService.findById(id)
+                .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
+    }
+
+    @DeleteMapping("/api/deleteUser/{id}")
     public void delete(@PathVariable Long id){
-        userRepository.deleteById(id);
+        userService.deleteById(id);
     }
 }

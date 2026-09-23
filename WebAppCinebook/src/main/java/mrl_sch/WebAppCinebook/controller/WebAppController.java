@@ -2,13 +2,16 @@ package mrl_sch.WebAppCinebook.controller;
 
 import mrl_sch.WebAppCinebook.model.User;
 import mrl_sch.WebAppCinebook.service.impl.UserServiceImpl;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class WebAppController {
@@ -28,6 +31,12 @@ public class WebAppController {
         return "index";
     }
 
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public String adminPage() {
+        return "admin";
+    }
+
     @GetMapping("/login")
     public String getLoginPage() {
         return "signin";
@@ -36,9 +45,10 @@ public class WebAppController {
     @PostMapping("/signup")
     public String createUser(@ModelAttribute User user){
         userService.register(user);
-        return "index";
+        return "redirect:/login";
     }
 }
+
 
 //package mrl_sch.WebAppCinebook.controller;
 //

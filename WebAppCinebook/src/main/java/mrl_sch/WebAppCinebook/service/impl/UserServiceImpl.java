@@ -17,12 +17,32 @@ public class UserServiceImpl implements IUserService{
 
 
 
-    @Override
-    public String register(User user) {
-//        user.setRole(UserRole.USER);
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return  cinebookFeignClient.createUser(user).getBody();
+//    @Override
+//    public User register(User user) {
+//        user.setRole(User.Role.USER);
+//        user.setPassword(passwordEncoder.encode(user.getPassword()));
+//        return  cinebookFeignClient.createUser(user).getBody();
+//
+//    }
 
+    @Override
+    public User register(User user) {
+
+        try {
+            User existingUser = cinebookFeignClient.findUserByEmail(user.getEmail()).getBody();
+
+            if (existingUser != null) {
+                throw new IllegalArgumentException("Cet email est déjà utilisé.");
+            }
+
+        } catch (feign.FeignException.NotFound e) {
+            // L'utilisateur n'existe pas : on peut continuer l'inscription.
+        }
+
+        user.setRole(User.Role.USER);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        return cinebookFeignClient.createUser(user).getBody();
     }
 
 
