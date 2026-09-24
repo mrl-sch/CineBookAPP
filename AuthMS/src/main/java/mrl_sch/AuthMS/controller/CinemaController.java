@@ -2,8 +2,10 @@ package mrl_sch.AuthMS.controller;
 
 import mrl_sch.AuthMS.model.Cinema;
 import mrl_sch.AuthMS.repository.CinemaRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -27,7 +29,8 @@ public class CinemaController {
 
     @GetMapping("/cinema/{id}")
     public Cinema getCinemaById (@PathVariable Long id){
-        return cinemaRepository.findById(id).orElse(null);
+        return cinemaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cinéma introuvable"));
     }
 
     @DeleteMapping("/cinemas/{id}")

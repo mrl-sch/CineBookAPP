@@ -2,7 +2,9 @@ package mrl_sch.AuthMS.controller;
 
 import mrl_sch.AuthMS.model.Reservation;
 import mrl_sch.AuthMS.repository.ReservationRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -27,7 +29,8 @@ public class ReservationController {
 
     @GetMapping("/reservation/{id}")
     public Reservation getReseById(@PathVariable Long id){
-        return reservationRepository.findById(id).orElse(null);
+        return reservationRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation introuvable"));
     }
 
     @DeleteMapping("/reservation/{id}")

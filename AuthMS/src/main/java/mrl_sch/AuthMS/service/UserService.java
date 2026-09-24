@@ -3,7 +3,6 @@ package mrl_sch.AuthMS.service;
 import mrl_sch.AuthMS.model.User;
 import mrl_sch.AuthMS.repository.UserRepository;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 

@@ -2,7 +2,9 @@ package mrl_sch.AuthMS.controller;
 
 import mrl_sch.AuthMS.model.Movie;
 import mrl_sch.AuthMS.repository.MovieRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -27,7 +29,8 @@ public class MovieController {
 
     @GetMapping("/movie/{id}")
     public Movie getMovieById (@PathVariable Long id){
-        return movieRepository.findById(id).orElse(null);
+        return movieRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Film Introuvable"));
     }
 
     @DeleteMapping("/movie/{id}")

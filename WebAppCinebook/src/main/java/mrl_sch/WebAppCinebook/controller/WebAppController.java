@@ -44,7 +44,11 @@ public class WebAppController {
 
     @PostMapping("/signup")
     public String createUser(@ModelAttribute User user){
-        userService.register(user);
+        try {
+            userService.register(user);
+        } catch (IllegalArgumentException e) {
+            return "redirect:/login?signupError";
+        }
         return "redirect:/login";
     }
 }

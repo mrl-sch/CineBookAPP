@@ -16,6 +16,7 @@
 					<label for="chk" aria-hidden="true">Sign up</label>
 					<input type="text" name="name" placeholder="Name" required="">
 					<input type="email" name="email" placeholder="Email" required="">
+					<p th:if="${param.signupError}">Cet email est déjà utilisé.</p>
 					<input type="password" name="password" placeholder="Password" required="">
 					<button type="submit">Sign up</button>
 				</form>
