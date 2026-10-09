@@ -1,0 +1,13 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: "CatalogMS"
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        health-check-path: /actuator/health
+        health-check-interval: 15s

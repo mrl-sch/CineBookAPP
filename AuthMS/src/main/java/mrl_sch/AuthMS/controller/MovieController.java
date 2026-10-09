@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @RestController
 public class MovieController {
@@ -15,11 +16,6 @@ public class MovieController {
 
     public MovieController(MovieRepository movieRepository) {
         this.movieRepository = movieRepository;
-    }
-
-    @PostMapping("/movie")
-    public Movie addMovie(@RequestBody Movie movie){
-        return movieRepository.save(movie);
     }
 
     @GetMapping("/movie")
@@ -31,6 +27,27 @@ public class MovieController {
     public Movie getMovieById (@PathVariable Long id){
         return movieRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Film Introuvable"));
+    }
+
+    @PostMapping("/movie")
+    public Movie addMovie(@RequestBody Movie movie){
+        return movieRepository.save(movie);
+    }
+
+    // A mettre dans service
+    @PutMapping("/movie/{id}")
+    public Movie putMovieId (@PathVariable Long id, @RequestBody Movie movieDetails){
+        return movieRepository.findById(id)
+                .map(existingMovie ->{
+                    existingMovie.setTitle(movieDetails.getTitle());
+                    existingMovie.setDescription(movieDetails.getDescription());
+                    existingMovie.setDuration(movieDetails.getDuration());
+                    existingMovie.setReleaseDate(movieDetails.getReleaseDate());
+                    existingMovie.setPosterUrl(movieDetails.getPosterUrl());
+
+                    return movieRepository.save(existingMovie);
+                })
+                .orElseThrow(() -> new NoSuchElementException("Movie not found with id " + id));
     }
 
     @DeleteMapping("/movie/{id}")

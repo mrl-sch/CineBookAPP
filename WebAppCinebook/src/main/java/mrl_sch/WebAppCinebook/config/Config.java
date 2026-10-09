@@ -28,7 +28,7 @@ public class Config {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.authorizeHttpRequests(request -> request
-                        .requestMatchers("/logincss.css", "/signin.html", "/signup").permitAll()
+                        .requestMatchers("/logincss.css", "/signin.html", "/signup", "/error").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
