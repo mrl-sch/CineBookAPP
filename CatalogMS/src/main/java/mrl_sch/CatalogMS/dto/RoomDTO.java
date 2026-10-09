@@ -10,9 +10,9 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RoomDTO {
-    Long id;
-    String name;
-    Integer capacity;
-    CinemaDTO cinema;
+    private Long id;
+    private String name;
+    private Integer capacity;
+    private CinemaDTO cinema;
 
 }

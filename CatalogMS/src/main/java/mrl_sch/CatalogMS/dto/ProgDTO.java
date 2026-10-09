@@ -12,8 +12,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProgDTO {
-    Long id;
-    LocalDateTime startTime;
-    MovieDTO movie;
-    RoomDTO room;
+    private Long id;
+    private LocalDateTime startTime;
+    private MovieDTO movie;
+    private RoomDTO room;
 }

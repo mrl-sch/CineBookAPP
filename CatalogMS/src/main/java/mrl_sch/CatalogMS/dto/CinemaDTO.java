@@ -10,8 +10,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CinemaDTO {
-    Long id;
-    String name;
-    String city;
-    String address;
+    private Long id;
+    private String name;
+    private String city;
+    private String address;
 }

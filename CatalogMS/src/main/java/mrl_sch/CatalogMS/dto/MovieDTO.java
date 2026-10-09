@@ -14,12 +14,12 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MovieDTO {
-    Long id;
-    String title;
-    String description;
-    Integer duration;
-    LocalDate releaseDate;
-    String posterUrl;
-    LocalDateTime createdAt;
-    List<CategoryDTO> categories;
+    private Long id;
+    private String title;
+    private String description;
+    private Integer duration;
+    private LocalDate releaseDate;
+    private String posterUrl;
+    private LocalDateTime createdAt;
+    private List<CategoryDTO> categories;
 }
