@@ -13,5 +13,6 @@ public class RoomDTO {
     Long id;
     String name;
     Integer capacity;
+    CinemaDTO cinema;
 
 }

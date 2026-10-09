@@ -47,7 +47,7 @@ public class MovieController {
 
                     return movieRepository.save(existingMovie);
                 })
-                .orElseThrow(() -> new NoSuchElementException("Movie not found with id " + id));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Movie not found with id " + id));
     }
 
     @DeleteMapping("/movie/{id}")

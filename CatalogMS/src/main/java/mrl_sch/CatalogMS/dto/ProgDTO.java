@@ -14,6 +14,6 @@ import java.time.LocalDateTime;
 public class ProgDTO {
     Long id;
     LocalDateTime startTime;
-    Movie movie;
-    Room room;
+    MovieDTO movie;
+    RoomDTO room;
 }
