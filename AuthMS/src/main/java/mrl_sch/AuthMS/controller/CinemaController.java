@@ -33,7 +33,7 @@ public class CinemaController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cinéma introuvable"));
     }
 
-    @DeleteMapping("/cinemas/{id}")
+    @DeleteMapping("/cinema/{id}")
     public void deleteCinema(@PathVariable Long id) {
         cinemaRepository.deleteById(id);
     }

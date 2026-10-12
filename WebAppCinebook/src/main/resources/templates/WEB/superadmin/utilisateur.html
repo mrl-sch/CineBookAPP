@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Pascal Lopez</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="superadmin" data-page="utilisateurs">
+    <main class="Main">
+        <div class="Main-Page-header">
+            <h1 class="Page-title">Pascal Lopez</h1>
+            <span class="Page-count">Actif</span>
+        </div>
+
+        <div class="Board">
+            <form class="Form" action="utilisateurs.html" method="post">
+                <h2 class="Form-title">Informations</h2>
+
+                <div class="Form-row">
+                    <div class="Form-field">
+                        <label class="Form-label" for="nom">Nom</label>
+                        <input class="Form-input" type="text" id="nom" name="nom" value="Pascal Lopez" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="email">Email</label>
+                        <input class="Form-input" type="email" id="email" name="email" value="pascallopez@gmail.com" required>
+                    </div>
+                </div>
+
+                <div class="Form-row">
+                    <div class="Form-field">
+                        <label class="Form-label" for="telephone">Téléphone</label>
+                        <input class="Form-input" type="tel" id="telephone" name="telephone" value="06 12 34 56 78">
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="cinema">Cinéma</label>
+                        <select class="Form-input" id="cinema" name="cinemaId" required>
+                            <option value="1" selected>Cinebook Lyon Part-Dieu</option>
+                            <option value="2">Cinebook Marseille Prado</option>
+                            <option value="3">Cinebook Lille Centre</option>
+                            <option value="4">Cinebook Nantes Atlantis</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="Form-actions">
+                    <a class="Btn" href="utilisateurs.html">Annuler</a>
+                    <button class="Btn primary" type="submit">Enregistrer</button>
+                </div>
+            </form>
+
+            <form class="Form" id="accessForm" action="utilisateurs.html" method="post">
+                <h2 class="Form-title">Accès au compte</h2>
+
+                <div class="Alert warning">
+                    <span class="Alert-icon">!</span>
+                    <p class="Alert-text">La réinitialisation envoie un nouveau mot de passe par email. La suspension déconnecte l'utilisateur et bloque sa connexion, sans supprimer ses données.</p>
+                </div>
+
+                <div class="Form-actions spread">
+                    <button class="Btn" type="submit" id="resetPassword" name="action" value="reset">Réinitialiser le mot de passe</button>
+                    <button class="Btn" type="submit" id="suspend" name="action" value="suspend">Suspendre le compte</button>
+                </div>
+            </form>
+
+            <form class="Form" id="deleteForm" action="utilisateurs.html" method="post">
+                <h2 class="Form-title">Supprimer le compte</h2>
+
+                <div class="Alert danger">
+                    <span class="Alert-icon">!</span>
+                    <p class="Alert-text">Suppression définitive du compte, de son cinéma, de ses salles et de ses séances. Aucune restauration possible.</p>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="confirmation">Saisir « Pascal Lopez » pour confirmer</label>
+                    <input class="Form-input" type="text" id="confirmation" data-expected="Pascal Lopez" autocomplete="off">
+                </div>
+
+                <div class="Form-actions">
+                    <button class="Btn" type="submit" id="deleteAccount" name="action" value="delete" disabled>Supprimer définitivement</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../../JS/layout.js"></script>
+    <script src="../../JS/utilisateur.js"></script>
+</body>
+</html>

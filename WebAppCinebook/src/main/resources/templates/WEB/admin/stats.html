@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Stats</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="admin" data-page="stats">
+    <main class="Main">
+        <div class="Main-Page-header">
+            <h1 class="Page-title">Stats</h1>
+            <span class="Page-count">7 derniers jours</span>
+        </div>
+
+        <div class="Board">
+            <section class="Stats">
+                <article class="Stat">
+                    <p class="Stat-label">Entrées aujourd'hui</p>
+                    <p class="Stat-value">412</p>
+                    <span class="Stat-trend">+8 % vs hier</span>
+                </article>
+
+                <article class="Stat">
+                    <p class="Stat-label">Taux de remplissage</p>
+                    <p class="Stat-value">64 %</p>
+                    <span class="Stat-trend down">−3 % vs hier</span>
+                </article>
+
+                <article class="Stat">
+                    <p class="Stat-label">Séances du jour</p>
+                    <p class="Stat-value">12</p>
+                </article>
+
+                <article class="Stat">
+                    <p class="Stat-label">Films à l'affiche</p>
+                    <p class="Stat-value">4</p>
+                </article>
+            </section>
+
+            <section class="Charts">
+                <article class="Chart wide">
+                    <h2 class="Chart-title">Entrées par jour</h2>
+                    <div class="Chart-canvas"><canvas id="chartEntrees"></canvas></div>
+                </article>
+
+                <article class="Chart">
+                    <h2 class="Chart-title">Entrées par film</h2>
+                    <div class="Chart-canvas"><canvas id="chartFilms"></canvas></div>
+                </article>
+
+                <article class="Chart">
+                    <h2 class="Chart-title">Taux de remplissage par salle</h2>
+                    <div class="Chart-canvas"><canvas id="chartSalles"></canvas></div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="../../JS/layout.js"></script>
+    <script src="../../JS/stats.js"></script>
+</body>
+</html>

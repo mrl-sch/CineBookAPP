@@ -28,12 +28,13 @@ public class Config {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.authorizeHttpRequests(request -> request
-                        .requestMatchers("/logincss.css", "/signin.html", "/signup", "/error").permitAll()
+                        .requestMatchers("/style-user.css", "/signin.html", "/signup","/user/connexion.html", "/error").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
                         .usernameParameter("email")
                         .defaultSuccessUrl("/", true)
+                        .failureUrl("/login?error")
                         .permitAll())
                 .logout(LogoutConfigurer::permitAll);
 

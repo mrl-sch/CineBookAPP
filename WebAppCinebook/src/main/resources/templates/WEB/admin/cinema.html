@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Mon cinéma</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="admin" data-page="parametres">
+    <main class="Main">
+        <div class="Main-Page-header">
+            <h1 class="Page-title">Mon cinéma</h1>
+        </div>
+
+        <div class="Board">
+            <form class="Form" id="cinemaForm" action="parametres.html" method="post">
+                <div class="Alert danger">
+                    <span class="Alert-icon">!</span>
+                    <p class="Alert-text">Ces informations sont publiques et servent aux réservations. Une adresse ou des horaires erronés bloquent les spectateurs déjà inscrits aux séances.</p>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="nom">Nom du cinéma</label>
+                    <input class="Form-input" type="text" id="nom" name="nom" value="Cinebook Lyon Part-Dieu" required>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="adresse">Adresse</label>
+                    <input class="Form-input" type="text" id="adresse" name="adresse" value="12 rue Servient" required>
+                </div>
+
+                <div class="Form-row">
+                    <div class="Form-field">
+                        <label class="Form-label" for="codePostal">Code postal</label>
+                        <input class="Form-input" type="text" id="codePostal" name="codePostal" value="69003" pattern="[0-9]{5}" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="ville">Ville</label>
+                        <input class="Form-input" type="text" id="ville" name="ville" value="Lyon" required>
+                    </div>
+                </div>
+
+                <div class="Form-row">
+                    <div class="Form-field">
+                        <label class="Form-label" for="ouverture">Ouverture</label>
+                        <input class="Form-input" type="time" id="ouverture" name="ouverture" value="10:00" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="fermeture">Fermeture</label>
+                        <input class="Form-input" type="time" id="fermeture" name="fermeture" value="23:30" required>
+                    </div>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="contact">Email de contact</label>
+                    <input class="Form-input" type="email" id="contact" name="contact" value="partdieu@cinebook.fr" required>
+                </div>
+
+                <div class="Form-actions">
+                    <a class="Btn" href="parametres.html">Annuler</a>
+                    <button class="Btn primary" type="submit">Enregistrer les modifications</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../../JS/layout.js"></script>
+    <script src="../../JS/cinema.js"></script>
+</body>
+</html>

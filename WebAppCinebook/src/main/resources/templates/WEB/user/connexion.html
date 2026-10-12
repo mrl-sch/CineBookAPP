@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Connexion</title>
+    <link rel="stylesheet" href="/style-user.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bare">
+    <main>
+        <section class="Auth">
+            <div class="Auth-visual">
+                <img class="Auth-image" src="../../img/appareil.jpg" alt="">
+            </div>
+
+            <div class="Auth-bar"></div>
+
+            <div class="Auth-panel">
+                <img class="Auth-logo" src="../../img/Cinebook.png" alt="Cinebook">
+
+                <form class="Form plain" id="loginForm" action="compte.html" method="post">
+                    <h1 class="Form-title">Connexion</h1>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="email">Email</label>
+                        <input class="Form-input" type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="motDePasse">Mot de passe</label>
+                        <input class="Form-input" type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required>
+                    </div>
+
+                    <p class="Form-hint"><a class="Crumb-link" href="connexion.html">Mot de passe oublié ?</a></p>
+
+                    <div class="Form-actions">
+                        <button class="Btn sky" type="submit">Se connecter</button>
+                    </div>
+                </form>
+
+                <form class="Form plain" id="registerForm" action="compte.html" method="post" hidden>
+                    <h1 class="Form-title">Créer un compte</h1>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="nom">Nom</label>
+                        <input class="Form-input" type="text" id="nom" name="nom" autocomplete="name" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="emailInscription">Email</label>
+                        <input class="Form-input" type="email" id="emailInscription" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="nouveauMotDePasse">Mot de passe</label>
+                        <input class="Form-input" type="password" id="nouveauMotDePasse" name="motDePasse" autocomplete="new-password" minlength="8" required>
+                    </div>
+
+                    <p class="Form-hint">8 caractères minimum.</p>
+
+                    <div class="Form-actions">
+                        <button class="Btn sky" type="submit">Créer mon compte</button>
+                    </div>
+                </form>
+
+                <p class="Auth-switch">
+                    <span id="switchText">Je n'ai pas de compte.</span>
+                    <button class="Auth-link" type="button" id="switchAuth">Créer un compte</button>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../../JS/connexion.js"></script>
+</body>
+</html>

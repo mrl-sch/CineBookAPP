@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Nouvelle séance</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="admin" data-page="seances">
+    <main class="Main">
+        <div class="Main-Page-header">
+            <h1 class="Page-title">Nouvelle séance</h1>
+        </div>
+
+        <form class="Form" action="seances.html" method="post">
+            <div class="Form-field">
+                <label class="Form-label" for="film">Film</label>
+                <select class="Form-input" id="film" name="filmId" required>
+                    <option value="">Choisir un film</option>
+                    <option value="1">Dune : Deuxième partie (2h46)</option>
+                    <option value="2">Le Comte de Monte-Cristo (2h58)</option>
+                    <option value="3">Vice-versa 2 (1h36)</option>
+                    <option value="4">La Petite Vadrouille (1h33)</option>
+                </select>
+            </div>
+
+            <div class="Form-field">
+                <label class="Form-label" for="salle">Salle</label>
+                <select class="Form-input" id="salle" name="salleId" required>
+                    <option value="">Choisir une salle</option>
+                    <option value="1">Salle 1 — 150 places</option>
+                    <option value="3">Salle 3 — 110 places</option>
+                </select>
+            </div>
+
+            <div class="Form-row">
+                <div class="Form-field">
+                    <label class="Form-label" for="date">Date</label>
+                    <input class="Form-input" type="date" id="date" name="date" required>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="debut">Début</label>
+                    <input class="Form-input" type="time" id="debut" name="debut" required>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="fin">Fin</label>
+                    <input class="Form-input" type="time" id="fin" name="fin" required>
+                </div>
+            </div>
+
+            <p class="Form-hint">Seules les salles actives et libres sur ce créneau sont proposées.</p>
+
+            <div class="Form-actions">
+                <a class="Btn" href="seances.html">Annuler</a>
+                <button class="Btn primary" type="submit">Enregistrer</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="../../JS/layout.js"></script>
+</body>
+</html>

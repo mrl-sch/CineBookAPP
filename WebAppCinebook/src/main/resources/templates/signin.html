@@ -11,6 +11,16 @@
 	<div class="main">  	
 		<input type="checkbox" id="chk" aria-hidden="true">
 
+		<div th:if="${param.error}"
+		     style="color: red;">
+			Identifiant ou mot de passe incorrect.
+		</div>
+
+		<div th:if="${param.logout}"
+		     style="color: green;">
+			Vous avez été déconnecté.
+		</div>
+
 			<div class="signup">
 				<form th:action="@{/signup}" th:object="${user}" method="post">
 					<label for="chk" aria-hidden="true">Sign up</label>

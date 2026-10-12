@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Séances</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="admin" data-page="seances">
+    <main class="Main">
+        <div class="Main-Page-header">
+            <h1 class="Page-title">Séances</h1>
+            <span class="Page-count">4 séances</span>
+            <button class="Btn small" id="viewToggle">Voir le planning</button>
+            <a class="Btn primary Page-action" id="addSeance" href="seance-ajout.html"><span class="Btn-icon">+</span>Ajouter une séance</a>
+        </div>
+
+        <section class="List" id="seanceList">
+            <article class="Card">
+                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <div class="Card-body">
+                    <h3 class="Card-title">Vice-versa 2</h3>
+                    <p class="Card-meta">22 sept. · Salle 3 · 10h30 → 12h06</p>
+                </div>
+                <span class="Card-status active">Programmée</span>
+            </article>
+
+            <article class="Card">
+                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <div class="Card-body">
+                    <h3 class="Card-title">Dune : Deuxième partie</h3>
+                    <p class="Card-meta">22 sept. · Salle 1 · 14h00 → 16h46</p>
+                </div>
+                <span class="Card-status active">Programmée</span>
+            </article>
+
+            <article class="Card">
+                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <div class="Card-body">
+                    <h3 class="Card-title">Le Comte de Monte-Cristo</h3>
+                    <p class="Card-meta">22 sept. · Salle 2 · 17h00 → 19h58</p>
+                </div>
+                <span class="Card-status active">Programmée</span>
+            </article>
+
+            <article class="Card">
+                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <div class="Card-body">
+                    <h3 class="Card-title">Dune : Deuxième partie</h3>
+                    <p class="Card-meta">22 sept. · Salle 1 · 20h30 → 23h16</p>
+                </div>
+                <span class="Card-status inactive">Annulée</span>
+            </article>
+        </section>
+
+        <section class="Schedule" id="schedule" hidden>
+            <div class="Schedule-grid">
+                <div class="Schedule-head">
+                    <span class="Schedule-room"></span>
+                    <div class="Schedule-hours">
+                        <span>10h</span><span>11h</span><span>12h</span><span>13h</span>
+                        <span>14h</span><span>15h</span><span>16h</span><span>17h</span>
+                        <span>18h</span><span>19h</span><span>20h</span><span>21h</span>
+                        <span>22h</span><span>23h</span>
+                    </div>
+                </div>
+
+                <div class="Schedule-row">
+                    <span class="Schedule-room">Salle 1</span>
+                    <div class="Schedule-track">
+                        <span class="Schedule-slot" style="grid-column: 5 / 8">Dune · 14h00</span>
+                        <span class="Schedule-slot" style="grid-column: 11 / 15">Dune · 20h30</span>
+                    </div>
+                </div>
+
+                <div class="Schedule-row">
+                    <span class="Schedule-room">Salle 2</span>
+                    <div class="Schedule-track">
+                        <span class="Schedule-slot" style="grid-column: 8 / 11">Monte-Cristo · 17h00</span>
+                    </div>
+                </div>
+
+                <div class="Schedule-row">
+                    <span class="Schedule-room">Salle 3</span>
+                    <div class="Schedule-track">
+                        <span class="Schedule-slot" style="grid-column: 1 / 4">Vice-versa 2 · 10h30</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../../JS/layout.js"></script>
+    <script src="../../JS/seances.js"></script>
+</body>
+</html>

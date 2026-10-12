@@ -39,7 +39,7 @@ public class WebAppController {
 
     @GetMapping("/login")
     public String getLoginPage() {
-        return "signin";
+        return "connexion";
     }
 
     @PostMapping("/signup")

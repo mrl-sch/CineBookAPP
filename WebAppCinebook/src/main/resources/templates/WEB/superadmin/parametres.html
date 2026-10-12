@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Paramètres</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="superadmin" data-page="parametres">
+    <main class="Main">
+        <div class="Main-Page-header">
+            <h1 class="Page-title">Paramètres</h1>
+        </div>
+
+        <div class="Board">
+            <form class="Form" action="parametres.html" method="post">
+                <h2 class="Form-title">Mon profil</h2>
+
+                <div class="Form-row">
+                    <div class="Form-field">
+                        <label class="Form-label" for="nom">Nom</label>
+                        <input class="Form-input" type="text" id="nom" name="nom" value="Sacha Morel" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="email">Email</label>
+                        <input class="Form-input" type="email" id="email" name="email" value="admin@cinebook.fr" required>
+                    </div>
+                </div>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="telephone">Téléphone</label>
+                    <input class="Form-input" type="tel" id="telephone" name="telephone" value="06 12 34 56 78">
+                </div>
+
+                <div class="Form-actions">
+                    <button class="Btn primary" type="submit">Enregistrer</button>
+                </div>
+            </form>
+
+            <form class="Form" action="parametres.html" method="post">
+                <h2 class="Form-title">Mot de passe</h2>
+
+                <div class="Form-field">
+                    <label class="Form-label" for="actuel">Mot de passe actuel</label>
+                    <input class="Form-input" type="password" id="actuel" name="motDePasseActuel" autocomplete="current-password" required>
+                </div>
+
+                <div class="Form-row">
+                    <div class="Form-field">
+                        <label class="Form-label" for="nouveau">Nouveau mot de passe</label>
+                        <input class="Form-input" type="password" id="nouveau" name="motDePasse" autocomplete="new-password" minlength="8" required>
+                    </div>
+
+                    <div class="Form-field">
+                        <label class="Form-label" for="confirmation">Confirmation</label>
+                        <input class="Form-input" type="password" id="confirmation" name="confirmation" autocomplete="new-password" minlength="8" required>
+                    </div>
+                </div>
+
+                <p class="Form-hint">8 caractères minimum.</p>
+
+                <div class="Form-actions">
+                    <button class="Btn primary" type="submit">Changer le mot de passe</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <script src="../../JS/layout.js"></script>
+</body>
+</html>
