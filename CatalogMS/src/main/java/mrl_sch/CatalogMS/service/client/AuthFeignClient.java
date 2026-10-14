@@ -16,32 +16,32 @@ public interface AuthFeignClient {
     //FILM
 
     @GetMapping(value = "/movie")
-    public List<MovieDTO> getAllMovies();
+    List<MovieDTO> getAllMovies();
 
     @GetMapping(value = "/movie/{id}")
-    public ResponseEntity<MovieDTO> getMovieById(@PathVariable Long id);
+    MovieDTO getMovieById(@PathVariable("id") Long id);
 
     @PutMapping(value = "/movie/{id}", consumes = "application/json")
-    public ResponseEntity<MovieDTO> putMovieId(@PathVariable Long id, @RequestBody MovieDTO movieDTO);
+    MovieDTO putMovieId(@PathVariable("id") Long id, @RequestBody MovieDTO movieDTO);
 
     @DeleteMapping(value = "/movie/{id}",consumes = "application/json")
-    public ResponseEntity<MovieDTO> deleteMapping(@PathVariable Long id);
+    MovieDTO deleteMapping(@PathVariable("id") Long id);
 
 
 
     //CINEMA
 
     @GetMapping(value = "/cinema")
-    public List<CinemaDTO> getAllCinema();
+    List<CinemaDTO> getAllCinema();
 
     @GetMapping(value = "/cinema/{id}", consumes = "application/json")
-    public ResponseEntity<CinemaDTO> getCinemaById(@PathVariable Long id, @RequestBody CinemaDTO cinemaDTO);
+    CinemaDTO getCinemaById(@PathVariable("id") Long id, @RequestBody CinemaDTO cinemaDTO);
 
     @PutMapping(value = "/cinema/{id}", consumes = "application/json")
-    public ResponseEntity<CinemaDTO> putCinemaId(@PathVariable Long id, @RequestBody CinemaDTO cinemaDTO);
+    CinemaDTO putCinemaId(@PathVariable("id") Long id, @RequestBody CinemaDTO cinemaDTO);
 
     @DeleteMapping(value = "/cinema/{id}",consumes = "application/json")
-    public ResponseEntity<CinemaDTO> deleteCinema(@PathVariable Long id);
+    CinemaDTO deleteCinema(@PathVariable("id") Long id);
 
     //SALLES
 
