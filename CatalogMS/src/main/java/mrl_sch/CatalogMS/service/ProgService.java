@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -18,13 +19,15 @@ public class ProgService {
         this.authFeignClient = authFeignClient;
     }
 
-    public List<ProgDTO> getUpCommingProg(List<ProgDTO> listProg){
+    public List<ProgDTO> getUpComingProgs(){
+       List<ProgDTO> allProgs = authFeignClient.getAllProgs();
+       return filterUpComing(allProgs, LocalDateTime.now());
+    }
 
-       return listProg.stream()
+    List<ProgDTO> filterUpComing (List<ProgDTO> progs, LocalDateTime now){
+        return progs.stream()
                 .filter(prog -> prog.getStartTime().isAfter(LocalDateTime.now()))
                 .sorted(Comparator.comparing(ProgDTO::getStartTime))
                 .toList();
-
-
     }
 }
