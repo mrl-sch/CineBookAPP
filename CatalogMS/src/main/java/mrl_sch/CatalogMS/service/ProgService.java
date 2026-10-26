@@ -21,10 +21,10 @@ public class ProgService {
 
     public List<ProgDTO> getUpcomingProgs(){
        List<ProgDTO> allProgs = authFeignClient.getAllProgs();
-       return filterUpComing(allProgs, LocalDateTime.now());
+       return filterUpcoming(allProgs, LocalDateTime.now());
     }
 
-    List<ProgDTO> filterUpComing (List<ProgDTO> progs, LocalDateTime now){
+    List<ProgDTO> filterUpcoming (List<ProgDTO> progs, LocalDateTime now){
         return progs.stream()
                 .filter(prog -> prog.getStartTime().isAfter(now))
                 .sorted(Comparator.comparing(ProgDTO::getStartTime))

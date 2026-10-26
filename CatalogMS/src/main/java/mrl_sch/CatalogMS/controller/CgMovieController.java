@@ -1,4 +1,4 @@
-package mrl_sch.CatalogMS.Controller;
+package mrl_sch.CatalogMS.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 

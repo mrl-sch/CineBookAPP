@@ -15,12 +15,12 @@ public class CinemaService {
         this.authFeignClient = authFeignClient;
     }
 
-    public List<CinemaDTO> listOfAllCinemas(){
+    public List<CinemaDTO> getAllCinemas(){
         List<CinemaDTO> cinemaAll = authFeignClient.getAllCinema();
         return cinemaAll;
     }
 
-    public CinemaDTO cinemaById(Long id){
+    public CinemaDTO getCinemaById(Long id){
         return authFeignClient.getCinemaById(id);
     }
 }

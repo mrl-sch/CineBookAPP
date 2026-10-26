@@ -29,7 +29,7 @@ public class MovieService {
         return authFeignClient.createMovie(movie);
     }
 
-    public MovieDTO modifyMovie(Long id,MovieDTO movie){
+    public MovieDTO updateMovie(Long id,MovieDTO movie){
         return authFeignClient.putMovieId(id, movie);
     }
 

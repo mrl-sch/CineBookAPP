@@ -21,11 +21,14 @@ public interface AuthFeignClient {
     @GetMapping(value = "/movie/{id}")
     MovieDTO getMovieById(@PathVariable("id") Long id);
 
+    @PostMapping(value = "/movie")
+    MovieDTO createMovie(@RequestBody MovieDTO movieDTO);
+
     @PutMapping(value = "/movie/{id}", consumes = "application/json")
     MovieDTO putMovieId(@PathVariable("id") Long id, @RequestBody MovieDTO movieDTO);
 
-    @DeleteMapping(value = "/movie/{id}",consumes = "application/json")
-    MovieDTO deleteMovie(@PathVariable("id") Long id);
+    @DeleteMapping(value = "/movie/{id}")
+    void deleteMovie(@PathVariable("id") Long id);
 
 
 
@@ -34,8 +37,6 @@ public interface AuthFeignClient {
     @GetMapping(value = "/cinema")
     List<CinemaDTO> getAllCinema();
 
-    @PostMapping(value = "/movie")
-    MovieDTO createMovie(@RequestBody MovieDTO movieDTO);
 
     @GetMapping(value = "/cinema/{id}")
     CinemaDTO getCinemaById(@PathVariable("id") Long id);
@@ -43,8 +44,8 @@ public interface AuthFeignClient {
     @PutMapping(value = "/cinema/{id}", consumes = "application/json")
     CinemaDTO putCinemaId(@PathVariable("id") Long id, @RequestBody CinemaDTO cinemaDTO);
 
-    @DeleteMapping(value = "/cinema/{id}",consumes = "application/json")
-    CinemaDTO deleteCinema(@PathVariable("id") Long id);
+    @DeleteMapping(value = "/cinema/{id}")
+    void deleteCinema(@PathVariable("id") Long id);
 
     //SALLES
 
