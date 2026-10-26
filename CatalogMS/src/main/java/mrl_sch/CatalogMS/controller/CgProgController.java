@@ -2,9 +2,8 @@ package mrl_sch.CatalogMS.controller;
 
 import mrl_sch.CatalogMS.dto.ProgDTO;
 import mrl_sch.CatalogMS.service.ProgService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +20,23 @@ public class CgProgController {
     @GetMapping
     public List<ProgDTO> getUpcomingProgs(){
         return progService.getUpcomingProgs();
+    }
+
+
+    @GetMapping("/{id}")
+    public ProgDTO getProgById(@PathVariable("id") Long id) {
+        return progService.getProgById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProgDTO createProg(@RequestBody ProgDTO prog) {
+        return progService.createProg(prog);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProg(@PathVariable("id") Long id) {
+        progService.deleteProg(id);
     }
 }
