@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/movies/")
+@RequestMapping("/api/movies")
 public class CgMovieController {
 
     private final MovieService movieService;

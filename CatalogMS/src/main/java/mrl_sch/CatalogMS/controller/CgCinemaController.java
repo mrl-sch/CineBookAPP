@@ -2,10 +2,7 @@ package mrl_sch.CatalogMS.controller;
 
 import mrl_sch.CatalogMS.dto.CinemaDTO;
 import mrl_sch.CatalogMS.service.CinemaService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,5 +24,10 @@ public class CgCinemaController {
     @GetMapping("/{id}")
     public CinemaDTO getCinemaById(@PathVariable("id") Long id) {
         return cinemaService.getCinemaById(id);
+    }
+
+    @PostMapping
+    public CinemaDTO createCinema(@RequestBody CinemaDTO cinemaDTO){
+        return cinemaService.createCinema(cinemaDTO);
     }
 }

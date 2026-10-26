@@ -37,6 +37,8 @@ public interface AuthFeignClient {
     @GetMapping(value = "/cinema")
     List<CinemaDTO> getAllCinema();
 
+    @PostMapping(value = "/cinema")
+    CinemaDTO createCinema(@RequestBody CinemaDTO cinemaDTO);
 
     @GetMapping(value = "/cinema/{id}")
     CinemaDTO getCinemaById(@PathVariable("id") Long id);

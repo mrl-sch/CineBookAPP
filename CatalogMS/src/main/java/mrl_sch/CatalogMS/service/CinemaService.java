@@ -23,4 +23,8 @@ public class CinemaService {
     public CinemaDTO getCinemaById(Long id){
         return authFeignClient.getCinemaById(id);
     }
+
+    public CinemaDTO createCinema(CinemaDTO cinema){
+        return authFeignClient.createCinema(cinema);
+    }
 }
