@@ -28,7 +28,9 @@ public class Config {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.authorizeHttpRequests(request -> request
-                        .requestMatchers("/style-user.css", "/signin.html", "/signup","/user/connexion.html", "/error").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/img/**", "/error", "/signup").permitAll()
+                        .requestMatchers("/", "/accueil", "/film", "/film-detail", "/cinemas").permitAll()
+                        .requestMatchers("/admin/**").hasAnyRole("ADMIN_CINEMA", "SUPER_ADMIN")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
