@@ -1,4 +1,4 @@
-const BASE = "../../";
+const BASE = "/";
 
 const TABS = [
     { page: "accueil", label: "Accueil" },
@@ -32,7 +32,7 @@ function SaveFavoriteCinema(id) {
 function TabLinks() {
     return TABS.map(function (tab) {
         const state = tab.page === page ? " active" : "";
-        return `<a href="${tab.page}.html" class="Tabbar-link${state}">${tab.label}</a>`;
+        return `<a href="/${tab.page}" class="Tabbar-link${state}">${tab.label}</a>`;
     }).join("");
 }
 
@@ -43,7 +43,7 @@ function BuildTopbar() {
         <header class="Topbar">
             <img class="Topbar-logo" src="${BASE}img/Cinebook.png" alt="Cinebook">
             <nav class="Tabbar">${TabLinks()}</nav>
-            <a class="Place" href="cinemas.html">
+            <a class="Place" th:href="@{/cinemas}">
                 <span class="Place-city" data-city>${cinema.ville}</span>
                 <span class="Place-name" data-cinema>${cinema.nom}</span>
             </a>

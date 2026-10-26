@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Choisir un cinéma</title>
-    <link rel="stylesheet" href="../../CSS/style-user.css">
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
         </section>
     </main>
 
-    <script src="../../JS/tabbar.js"></script>
-    <script src="../../JS/cinemas.js"></script>
+    <script th:src="@{/js/tabbar.js}"></script>
+    <script th:src="@{/js/cinemas.js}"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const BASE = "../../";
+const BASE = "/";
 
 const NAV = {
     admin: [
@@ -37,7 +37,7 @@ function BuildSidebar() {
 
             <nav class="Sidebar-nav">${NavLinks()}</nav>
 
-            <a class="Sidebar-user${page === "parametres" ? " active" : ""}" href="parametres.html">
+            <a class="Sidebar-user${page === "parametres" ? " active" : ""}" th:href="@{/parametres}">
                 <figure class="Sidebar-avatar">
                     <img src="${BASE}img/Avatar.png" alt="">
                 </figure>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Réserver</title>
-    <link rel="stylesheet" href="../../CSS/style-user.css">
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,8 +12,8 @@
 <body data-page="film">
     <main>
         <p class="Crumb">
-            <a class="Crumb-link" href="film.html">Films</a> &gt;
-            <a class="Crumb-link" href="film-detail.html">Dune : Deuxième partie</a> &gt;
+            <a class="Crumb-link" th:href="@{/film}">Films</a> &gt;
+            <a class="Crumb-link" th:href="@{/film-detail}">Dune : Deuxième partie</a> &gt;
             <span class="Crumb-current">Réserver</span>
         </p>
 
@@ -21,7 +21,7 @@
             <form class="Booking-form Form" action="reservations.html" method="post">
                 <div class="Alert">
                     <span class="Alert-icon">i</span>
-                    <p class="Alert-text">Déjà client ? <a class="Crumb-link" href="connexion.html">Connectez-vous</a> pour remplir vos informations automatiquement.</p>
+                    <p class="Alert-text">Déjà client ? <a class="Crumb-link" th:href="@{/connexion}">Connectez-vous</a> pour remplir vos informations automatiquement.</p>
                 </div>
 
                 <div class="Form-row">
@@ -58,7 +58,7 @@
             <aside class="Booking-recap">
                 <h2 class="Booking-title">Détail de réservation</h2>
 
-                <img class="Booking-poster" src="../../img/poster.svg" alt="">
+                <img class="Booking-poster" th:src="@{/img/poster.svg}" alt="">
                 <h3 class="Booking-film">Dune : Deuxième partie</h3>
                 <p class="Booking-stars" aria-label="Noté 4 sur 5">★★★★<span aria-hidden="true">☆</span></p>
 
@@ -105,7 +105,7 @@
         </dialog>
     </main>
 
-    <script src="../../JS/tabbar.js"></script>
-    <script src="../../JS/reserver.js"></script>
+    <script th:src="@{/js/tabbar.js}"></script>
+    <script th:src="@{/js/reserver.js}"></script>
 </body>
 </html>

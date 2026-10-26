@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Paramètres</title>
-    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -77,17 +77,17 @@
                 </div>
 
                 <article class="Card">
-                    <img class="Card-logo" src="../../img/Cinebook.png" alt="">
+                    <img class="Card-logo" th:src="@{/img/Cinebook.png}" alt="">
                     <div class="Card-body">
                         <h3 class="Card-title">Cinebook Lyon Part-Dieu</h3>
                         <p class="Card-meta">12 rue Servient, 69003 Lyon</p>
                     </div>
-                    <a class="Btn" href="cinema.html">Modifier</a>
+                    <a class="Btn" th:href="@{/cinema}">Modifier</a>
                 </article>
             </section>
         </div>
     </main>
 
-    <script src="../../JS/layout.js"></script>
+    <script th:src="@{/js/layout.js}"></script>
 </body>
 </html>

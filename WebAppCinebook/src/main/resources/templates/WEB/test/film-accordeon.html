@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Films</title>
-    <link rel="stylesheet" href="../../CSS/style-user.css">
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
         </p>
 
         <nav class="Chips">
-            <a class="Chips-item active" href="film-accordeon.html">Aujourd'hui</a>
-            <a class="Chips-item" href="film-accordeon.html">Mar. 23</a>
-            <a class="Chips-item" href="film-accordeon.html">Mer. 24</a>
-            <a class="Chips-item" href="film-accordeon.html">Jeu. 25</a>
-            <a class="Chips-item" href="film-accordeon.html">Ven. 26</a>
-            <a class="Chips-item" href="film-accordeon.html">Sam. 27</a>
+            <a class="Chips-item active" th:href="@{/film-accordeon}">Aujourd'hui</a>
+            <a class="Chips-item" th:href="@{/film-accordeon}">Mar. 23</a>
+            <a class="Chips-item" th:href="@{/film-accordeon}">Mer. 24</a>
+            <a class="Chips-item" th:href="@{/film-accordeon}">Jeu. 25</a>
+            <a class="Chips-item" th:href="@{/film-accordeon}">Ven. 26</a>
+            <a class="Chips-item" th:href="@{/film-accordeon}">Sam. 27</a>
         </nav>
 
         <section class="Section">
@@ -34,7 +34,7 @@
             <details class="Film" open data-href="../user/film-detail.html">
                 <summary class="Film-head">
                     <span class="Film-visual">
-                        <img class="Film-poster" src="../../img/poster.svg" alt="">
+                        <img class="Film-poster" th:src="@{/img/poster.svg}" alt="">
                         <span class="Film-toggle"><span class="Film-arrow">&rsaquo;</span></span>
                     </span>
                     <span class="Film-info">
@@ -60,7 +60,7 @@
             <details class="Film" open data-href="../user/film-detail.html">
                 <summary class="Film-head">
                     <span class="Film-visual">
-                        <img class="Film-poster" src="../../img/poster.svg" alt="">
+                        <img class="Film-poster" th:src="@{/img/poster.svg}" alt="">
                         <span class="Film-toggle"><span class="Film-arrow">&rsaquo;</span></span>
                     </span>
                     <span class="Film-info">
@@ -85,7 +85,7 @@
             <details class="Film" open data-href="../user/film-detail.html">
                 <summary class="Film-head">
                     <span class="Film-visual">
-                        <img class="Film-poster" src="../../img/poster.svg" alt="">
+                        <img class="Film-poster" th:src="@{/img/poster.svg}" alt="">
                         <span class="Film-toggle"><span class="Film-arrow">&rsaquo;</span></span>
                     </span>
                     <span class="Film-info">
@@ -110,7 +110,7 @@
             <details class="Film" open data-href="../user/film-detail.html">
                 <summary class="Film-head">
                     <span class="Film-visual">
-                        <img class="Film-poster" src="../../img/poster.svg" alt="">
+                        <img class="Film-poster" th:src="@{/img/poster.svg}" alt="">
                         <span class="Film-toggle"><span class="Film-arrow">&rsaquo;</span></span>
                     </span>
                     <span class="Film-info">
@@ -134,7 +134,7 @@
             <details class="Film" open data-href="../user/film-detail.html">
                 <summary class="Film-head">
                     <span class="Film-visual">
-                        <img class="Film-poster" src="../../img/poster.svg" alt="">
+                        <img class="Film-poster" th:src="@{/img/poster.svg}" alt="">
                         <span class="Film-toggle"><span class="Film-arrow">&rsaquo;</span></span>
                     </span>
                     <span class="Film-info">
@@ -157,7 +157,7 @@
             <details class="Film" open data-href="../user/film-detail.html">
                 <summary class="Film-head">
                     <span class="Film-visual">
-                        <img class="Film-poster" src="../../img/poster.svg" alt="">
+                        <img class="Film-poster" th:src="@{/img/poster.svg}" alt="">
                         <span class="Film-toggle"><span class="Film-arrow">&rsaquo;</span></span>
                     </span>
                     <span class="Film-info">
@@ -180,7 +180,7 @@
         </div>
     </main>
 
-    <script src="../../JS/tabbar.js"></script>
-    <script src="../../JS/film.js"></script>
+    <script th:src="@{/js/tabbar.js}"></script>
+    <script th:src="@{/js/film.js}"></script>
 </body>
 </html>

@@ -13,13 +13,13 @@
     <main>
         <section class="Auth">
             <div class="Auth-visual">
-                <img class="Auth-image" src="../../img/appareil.jpg" alt="">
+                <img class="Auth-image" th:src="@{/img/appareil.jpg}" alt="">
             </div>
 
             <div class="Auth-bar"></div>
 
             <div class="Auth-panel">
-                <img class="Auth-logo" src="../../img/Cinebook.png" alt="Cinebook">
+                <img class="Auth-logo" th:src="@{/img/Cinebook.png}" alt="Cinebook">
 
                 <form class="Form plain" id="loginForm" action="compte.html" method="post">
                     <h1 class="Form-title">Connexion</h1>
@@ -34,7 +34,7 @@
                         <input class="Form-input" type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required>
                     </div>
 
-                    <p class="Form-hint"><a class="Crumb-link" href="connexion.html">Mot de passe oublié ?</a></p>
+                    <p class="Form-hint"><a class="Crumb-link" th:href="@{/connexion}">Mot de passe oublié ?</a></p>
 
                     <div class="Form-actions">
                         <button class="Btn sky" type="submit">Se connecter</button>
@@ -74,6 +74,6 @@
         </section>
     </main>
 
-    <script src="../../JS/connexion.js"></script>
+    <script th:src="@{/js/connexion.js}"></script>
 </body>
 </html>

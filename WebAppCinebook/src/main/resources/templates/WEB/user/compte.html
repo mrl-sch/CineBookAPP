@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Mon compte</title>
-    <link rel="stylesheet" href="../../CSS/style-user.css">
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 
             <div class="List plain">
                 <article class="Card">
-                    <img class="Card-logo" src="../../img/Avatar.png" alt="">
+                    <img class="Card-logo" th:src="@{/img/Avatar.png}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">Camille Durand</h2>
                         <p class="Card-meta">camille.durand@gmail.com</p>
@@ -28,7 +28,7 @@
                         <h3 class="Card-title">Mon cinéma</h3>
                         <p class="Card-meta" data-cinema>Cinebook Part-Dieu</p>
                     </div>
-                    <a class="Btn small" href="cinemas.html">Changer</a>
+                    <a class="Btn small" th:href="@{/cinemas}">Changer</a>
                 </article>
 
                 <article class="Card">
@@ -36,7 +36,7 @@
                         <h3 class="Card-title">Mes réservations</h3>
                         <p class="Card-meta">2 séances à venir</p>
                     </div>
-                    <a class="Btn small" href="reservations.html">Voir</a>
+                    <a class="Btn small" th:href="@{/reservations}">Voir</a>
                 </article>
             </div>
         </section>
@@ -109,6 +109,6 @@
         </section>
     </main>
 
-    <script src="../../JS/tabbar.js"></script>
+    <script th:src="@{/js/tabbar.js}"></script>
 </body>
 </html>

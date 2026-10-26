@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Films</title>
-    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 
         <section class="List">
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="Affiche de Dune : Deuxième partie">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche de Dune : Deuxième partie">
                 <div class="Card-body">
                     <h3 class="Card-title">Dune : Deuxième partie</h3>
                     <p class="Card-meta">2h46 · Science-fiction · 2024</p>
@@ -28,7 +28,7 @@
             </article>
 
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="Affiche du Comte de Monte-Cristo">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche du Comte de Monte-Cristo">
                 <div class="Card-body">
                     <h3 class="Card-title">Le Comte de Monte-Cristo</h3>
                     <p class="Card-meta">2h58 · Aventure · 2024</p>
@@ -37,7 +37,7 @@
             </article>
 
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="Affiche de Vice-versa 2">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche de Vice-versa 2">
                 <div class="Card-body">
                     <h3 class="Card-title">Vice-versa 2</h3>
                     <p class="Card-meta">1h36 · Animation · 2024</p>
@@ -46,7 +46,7 @@
             </article>
 
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="Affiche de La Petite Vadrouille">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche de La Petite Vadrouille">
                 <div class="Card-body">
                     <h3 class="Card-title">La Petite Vadrouille</h3>
                     <p class="Card-meta">1h33 · Comédie · Œuvre indépendante</p>
@@ -56,6 +56,6 @@
         </section>
     </main>
 
-    <script src="../../JS/layout.js"></script>
+    <script th:src="@{/js/layout.js}"></script>
 </body>
 </html>

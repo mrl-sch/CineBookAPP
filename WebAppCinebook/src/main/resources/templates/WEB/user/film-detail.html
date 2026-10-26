@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Dune : Deuxième partie</title>
-    <link rel="stylesheet" href="../../CSS/style-user.css">
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,12 +12,12 @@
 <body data-page="film">
     <main>
         <p class="Crumb">
-            <a class="Crumb-link" href="film.html">Films</a> &gt;
+            <a class="Crumb-link" th:href="@{/film}">Films</a> &gt;
             <span class="Crumb-current">Dune : Deuxième partie</span>
         </p>
 
         <section class="Sheet">
-            <img class="Sheet-poster" src="../../img/poster.svg" alt="Affiche de Dune : Deuxième partie">
+            <img class="Sheet-poster" th:src="@{/img/poster.svg}" alt="Affiche de Dune : Deuxième partie">
 
             <div class="Sheet-intro">
                 <h1 class="Sheet-title">Dune : Deuxième partie</h1>
@@ -39,36 +39,36 @@
             <h2 class="Section-title">Séances · <span data-cinema>Cinebook Part-Dieu</span></h2>
 
             <nav class="Chips inline">
-                <a class="Chips-item active" href="film-detail.html">Aujourd'hui</a>
-                <a class="Chips-item" href="film-detail.html">Mar. 23</a>
-                <a class="Chips-item" href="film-detail.html">Mer. 24</a>
-                <a class="Chips-item" href="film-detail.html">Jeu. 25</a>
-                <a class="Chips-item" href="film-detail.html">Ven. 26</a>
-                <a class="Chips-item" href="film-detail.html">Sam. 27</a>
+                <a class="Chips-item active" th:href="@{/film-detail}">Aujourd'hui</a>
+                <a class="Chips-item" th:href="@{/film-detail}">Mar. 23</a>
+                <a class="Chips-item" th:href="@{/film-detail}">Mer. 24</a>
+                <a class="Chips-item" th:href="@{/film-detail}">Jeu. 25</a>
+                <a class="Chips-item" th:href="@{/film-detail}">Ven. 26</a>
+                <a class="Chips-item" th:href="@{/film-detail}">Sam. 27</a>
             </nav>
 
             <div class="Showtimes">
                 <div class="Showtimes-group">
                     <h3 class="Showtimes-label">Version française</h3>
                     <div class="Poster-times">
-                        <a class="Poster-time stacked" href="reserver.html">11h15<small>Salle 1</small></a>
-                        <a class="Poster-time stacked" href="reserver.html">14h00<small>Salle 1</small></a>
+                        <a class="Poster-time stacked" th:href="@{/reserver}">11h15<small>Salle 1</small></a>
+                        <a class="Poster-time stacked" th:href="@{/reserver}">14h00<small>Salle 1</small></a>
                         <span class="Poster-time stacked full">17h30<small>Complet</small></span>
-                        <a class="Poster-time stacked" href="reserver.html">20h30<small>Salle 1</small></a>
+                        <a class="Poster-time stacked" th:href="@{/reserver}">20h30<small>Salle 1</small></a>
                     </div>
                 </div>
 
                 <div class="Showtimes-group">
                     <h3 class="Showtimes-label">Version originale sous-titrée</h3>
                     <div class="Poster-times">
-                        <a class="Poster-time stacked" href="reserver.html">13h45<small>Salle 2</small></a>
-                        <a class="Poster-time stacked" href="reserver.html">21h45<small>Salle 2</small></a>
+                        <a class="Poster-time stacked" th:href="@{/reserver}">13h45<small>Salle 2</small></a>
+                        <a class="Poster-time stacked" th:href="@{/reserver}">21h45<small>Salle 2</small></a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <script src="../../JS/tabbar.js"></script>
+    <script th:src="@{/js/tabbar.js}"></script>
 </body>
 </html>

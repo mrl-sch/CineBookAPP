@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Séances</title>
-    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,12 +15,12 @@
             <h1 class="Page-title">Séances</h1>
             <span class="Page-count">4 séances</span>
             <button class="Btn small" id="viewToggle">Voir le planning</button>
-            <a class="Btn primary Page-action" id="addSeance" href="seance-ajout.html"><span class="Btn-icon">+</span>Ajouter une séance</a>
+            <a class="Btn primary Page-action" id="addSeance" th:href="@{/seance-ajout}"><span class="Btn-icon">+</span>Ajouter une séance</a>
         </div>
 
         <section class="List" id="seanceList">
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Vice-versa 2</h3>
                     <p class="Card-meta">22 sept. · Salle 3 · 10h30 → 12h06</p>
@@ -29,7 +29,7 @@
             </article>
 
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Dune : Deuxième partie</h3>
                     <p class="Card-meta">22 sept. · Salle 1 · 14h00 → 16h46</p>
@@ -38,7 +38,7 @@
             </article>
 
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Le Comte de Monte-Cristo</h3>
                     <p class="Card-meta">22 sept. · Salle 2 · 17h00 → 19h58</p>
@@ -47,7 +47,7 @@
             </article>
 
             <article class="Card">
-                <img class="Card-poster" src="../../img/poster.svg" alt="">
+                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Dune : Deuxième partie</h3>
                     <p class="Card-meta">22 sept. · Salle 1 · 20h30 → 23h16</p>
@@ -93,7 +93,7 @@
         </section>
     </main>
 
-    <script src="../../JS/layout.js"></script>
-    <script src="../../JS/seances.js"></script>
+    <script th:src="@{/js/layout.js}"></script>
+    <script th:src="@{/js/seances.js}"></script>
 </body>
 </html>

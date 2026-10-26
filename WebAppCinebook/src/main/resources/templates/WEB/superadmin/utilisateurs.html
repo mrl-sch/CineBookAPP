@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Utilisateurs</title>
-    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,48 +19,48 @@
 
         <section class="List" id="userList">
             <article class="Card">
-                <img class="Card-logo" src="../../img/Avatar.png" alt="">
+                <img class="Card-logo" th:src="@{/img/Avatar.png}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Pascal Lopez</h3>
                     <p class="Card-meta">pascallopez@gmail.com · Cinebook Lyon Part-Dieu</p>
                 </div>
                 <span class="Card-status active">Actif</span>
-                <a class="Btn small" href="utilisateur.html">Gérer</a>
+                <a class="Btn small" th:href="@{/utilisateur}">Gérer</a>
             </article>
 
             <article class="Card">
-                <img class="Card-logo" src="../../img/Avatar.png" alt="">
+                <img class="Card-logo" th:src="@{/img/Avatar.png}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Amina Belkacem</h3>
                     <p class="Card-meta">a.belkacem@cinebook.fr · Cinebook Marseille Prado</p>
                 </div>
                 <span class="Card-status active">Actif</span>
-                <a class="Btn small" href="utilisateur.html">Gérer</a>
+                <a class="Btn small" th:href="@{/utilisateur}">Gérer</a>
             </article>
 
             <article class="Card">
-                <img class="Card-logo" src="../../img/Avatar.png" alt="">
+                <img class="Card-logo" th:src="@{/img/Avatar.png}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Thomas Renard</h3>
                     <p class="Card-meta">t.renard@cinebook.fr · Cinebook Lille Centre</p>
                 </div>
                 <span class="Card-status inactive">Suspendu</span>
-                <a class="Btn small" href="utilisateur.html">Gérer</a>
+                <a class="Btn small" th:href="@{/utilisateur}">Gérer</a>
             </article>
 
             <article class="Card">
-                <img class="Card-logo" src="../../img/Avatar.png" alt="">
+                <img class="Card-logo" th:src="@{/img/Avatar.png}" alt="">
                 <div class="Card-body">
                     <h3 class="Card-title">Claire Fontaine</h3>
                     <p class="Card-meta">c.fontaine@cinebook.fr · Cinebook Nantes Atlantis</p>
                 </div>
                 <span class="Card-status active">Actif</span>
-                <a class="Btn small" href="utilisateur.html">Gérer</a>
+                <a class="Btn small" th:href="@{/utilisateur}">Gérer</a>
             </article>
         </section>
     </main>
 
-    <script src="../../JS/layout.js"></script>
-    <script src="../../JS/utilisateurs.js"></script>
+    <script th:src="@{/js/layout.js}"></script>
+    <script th:src="@{/js/utilisateurs.js}"></script>
 </body>
 </html>

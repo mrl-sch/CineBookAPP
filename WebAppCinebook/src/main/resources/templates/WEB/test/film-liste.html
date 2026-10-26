@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Films</title>
-    <link rel="stylesheet" href="../../CSS/style-user.css">
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -18,26 +18,26 @@
         </p>
 
         <nav class="Chips">
-            <a class="Chips-item active" href="film-liste.html">Aujourd'hui</a>
-            <a class="Chips-item" href="film-liste.html">Mar. 23</a>
-            <a class="Chips-item" href="film-liste.html">Mer. 24</a>
-            <a class="Chips-item" href="film-liste.html">Jeu. 25</a>
-            <a class="Chips-item" href="film-liste.html">Ven. 26</a>
-            <a class="Chips-item" href="film-liste.html">Sam. 27</a>
+            <a class="Chips-item active" th:href="@{/film-liste}">Aujourd'hui</a>
+            <a class="Chips-item" th:href="@{/film-liste}">Mar. 23</a>
+            <a class="Chips-item" th:href="@{/film-liste}">Mer. 24</a>
+            <a class="Chips-item" th:href="@{/film-liste}">Jeu. 25</a>
+            <a class="Chips-item" th:href="@{/film-liste}">Ven. 26</a>
+            <a class="Chips-item" th:href="@{/film-liste}">Sam. 27</a>
         </nav>
 
         <section class="Section">
             <h1 class="Section-title">6 films aujourd'hui</h1>
 
             <nav class="Chips inline">
-                <a class="Chips-item active" href="film-liste.html">Toutes versions</a>
-                <a class="Chips-item" href="film-liste.html">VF</a>
-                <a class="Chips-item" href="film-liste.html">VOST</a>
+                <a class="Chips-item active" th:href="@{/film-liste}">Toutes versions</a>
+                <a class="Chips-item" th:href="@{/film-liste}">VF</a>
+                <a class="Chips-item" th:href="@{/film-liste}">VOST</a>
             </nav>
 
             <div class="List plain">
                 <article class="Card large">
-                    <img class="Card-poster" src="../../img/poster.svg" alt="">
+                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">Dune : Deuxième partie</h2>
                         <p class="Card-meta">2h46 · Science-fiction · VF, VOST</p>
@@ -51,7 +51,7 @@
                 </article>
 
                 <article class="Card large">
-                    <img class="Card-poster" src="../../img/poster.svg" alt="">
+                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">Le Comte de Monte-Cristo</h2>
                         <p class="Card-meta">2h58 · Aventure · VF</p>
@@ -64,7 +64,7 @@
                 </article>
 
                 <article class="Card large">
-                    <img class="Card-poster" src="../../img/poster.svg" alt="">
+                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">Vice-versa 2</h2>
                         <p class="Card-meta">1h36 · Animation · VF</p>
@@ -77,7 +77,7 @@
                 </article>
 
                 <article class="Card large">
-                    <img class="Card-poster" src="../../img/poster.svg" alt="">
+                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">Gladiator II</h2>
                         <p class="Card-meta">2h28 · Action · VOST</p>
@@ -89,7 +89,7 @@
                 </article>
 
                 <article class="Card large">
-                    <img class="Card-poster" src="../../img/poster.svg" alt="">
+                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">La Petite Vadrouille</h2>
                         <p class="Card-meta">1h33 · Comédie · VF</p>
@@ -100,7 +100,7 @@
                 </article>
 
                 <article class="Card large">
-                    <img class="Card-poster" src="../../img/poster.svg" alt="">
+                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
                     <div class="Card-body">
                         <h2 class="Card-title">Anatomie d'une chute</h2>
                         <p class="Card-meta">2h31 · Drame · VF, VOST</p>
@@ -114,6 +114,6 @@
         </section>
     </main>
 
-    <script src="../../JS/tabbar.js"></script>
+    <script th:src="@{/js/tabbar.js}"></script>
 </body>
 </html>

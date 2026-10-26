@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinebook - Nouvelle séance</title>
-    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -56,12 +56,12 @@
             <p class="Form-hint">Seules les salles actives et libres sur ce créneau sont proposées.</p>
 
             <div class="Form-actions">
-                <a class="Btn" href="seances.html">Annuler</a>
+                <a class="Btn" th:href="@{/seances}">Annuler</a>
                 <button class="Btn primary" type="submit">Enregistrer</button>
             </div>
         </form>
     </main>
 
-    <script src="../../JS/layout.js"></script>
+    <script th:src="@{/js/layout.js}"></script>
 </body>
 </html>
