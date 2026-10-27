@@ -43,7 +43,7 @@ function BuildTopbar() {
         <header class="Topbar">
             <img class="Topbar-logo" src="${BASE}img/Cinebook.png" alt="Cinebook">
             <nav class="Tabbar">${TabLinks()}</nav>
-            <a class="Place" th:href="@{/cinemas}">
+            <a class="Place" href="/cinemas">
                 <span class="Place-city" data-city>${cinema.ville}</span>
                 <span class="Place-name" data-cinema>${cinema.nom}</span>
             </a>
