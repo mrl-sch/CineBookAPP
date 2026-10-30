@@ -73,92 +73,20 @@
             </nav>
 
             <div class="List plain">
-            <article class="Card large">
-                <a class="Card-media" th:href="@{/film-detail}">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
+
+            <article class="Card large" th:each="movie : ${movies}">
+                <a class="Card-media" th:href="@{/film/{id}(id=${movie.id})}">
+                    <img class="Card-poster" th:src="${movie.posterUrl} ?: @{/img/poster.svg}" th:alt="'Affiche de ' + ${movie.title}">
                 </a>
                 <div class="Card-body">
-                    <h2 class="Card-title"><a th:href="@{/film-detail}">Dune : Deuxième partie</a></h2>
-                    <p class="Card-meta">2h46 · Science-fiction · VF, VOST</p>
-                    <div class="Poster-times">
-                        <a class="Poster-time" th:href="@{/reserver}">11h15</a>
-                        <a class="Poster-time" th:href="@{/reserver}">14h00</a>
-                        <span class="Poster-time full">17h30</span>
-                        <a class="Poster-time" th:href="@{/reserver}">20h30</a>
-                    </div>
+                    <h2 class="Card-title">
+                        <a th:href="@{/film/{id}(id=${movie.id})}" th:text="${movie.title}">Titre</a>
+                    </h2>
+                    <p class="Card-meta" th:if="${movie.duration != null}"
+                       th:text="${movie.duration / 60} + 'h' + ${#numbers.formatInteger(movie.duration % 60, 2)}">2h46</p>
                 </div>
             </article>
 
-            <article class="Card large">
-                <a class="Card-media" th:href="@{/film-detail}">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                </a>
-                <div class="Card-body">
-                    <h2 class="Card-title"><a th:href="@{/film-detail}">Le Comte de Monte-Cristo</a></h2>
-                    <p class="Card-meta">2h58 · Aventure · VF</p>
-                    <div class="Poster-times">
-                        <a class="Poster-time" th:href="@{/reserver}">13h45</a>
-                        <a class="Poster-time" th:href="@{/reserver}">17h00</a>
-                        <a class="Poster-time" th:href="@{/reserver}">20h45</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="Card large">
-                <a class="Card-media" th:href="@{/film-detail}">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                </a>
-                <div class="Card-body">
-                    <h2 class="Card-title"><a th:href="@{/film-detail}">Vice-versa 2</a></h2>
-                    <p class="Card-meta">1h36 · Animation · VF</p>
-                    <div class="Poster-times">
-                        <a class="Poster-time" th:href="@{/reserver}">10h30</a>
-                        <a class="Poster-time" th:href="@{/reserver}">13h45</a>
-                        <span class="Poster-time full">16h00</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="Card large">
-                <a class="Card-media" th:href="@{/film-detail}">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                </a>
-                <div class="Card-body">
-                    <h2 class="Card-title"><a th:href="@{/film-detail}">Gladiator II</a></h2>
-                    <p class="Card-meta">2h28 · Action · VOST</p>
-                    <div class="Poster-times">
-                        <a class="Poster-time" th:href="@{/reserver}">19h45</a>
-                        <a class="Poster-time" th:href="@{/reserver}">22h10</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="Card large">
-                <a class="Card-media" th:href="@{/film-detail}">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                </a>
-                <div class="Card-body">
-                    <h2 class="Card-title"><a th:href="@{/film-detail}">La Petite Vadrouille</a></h2>
-                    <p class="Card-meta">1h33 · Comédie · VF</p>
-                    <div class="Poster-times">
-                        <a class="Poster-time" th:href="@{/reserver}">16h15</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="Card large">
-                <a class="Card-media" th:href="@{/film-detail}">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                </a>
-                <div class="Card-body">
-                    <h2 class="Card-title"><a th:href="@{/film-detail}">Anatomie d'une chute</a></h2>
-                    <p class="Card-meta">2h31 · Drame · VF, VOST</p>
-                    <div class="Poster-times">
-                        <a class="Poster-time" th:href="@{/reserver}">18h00</a>
-                        <a class="Poster-time" th:href="@{/reserver}">21h15</a>
-                    </div>
-                </div>
-            </article>
             </div>
         </section>
     </main>

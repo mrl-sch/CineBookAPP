@@ -1344,6 +1344,22 @@ img {
   cursor: pointer;
 }
 
+/*Footer*/
+
+.Footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.Footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
 @media screen and (min-width: 992px) {
   .Auth {
     display: grid;

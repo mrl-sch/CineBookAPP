@@ -24,7 +24,10 @@ public class ProgController {
     }
 
     @GetMapping("/prog")
-    public List<Prog> findAllProg(){
+    public List<Prog> getProgs(@RequestParam(value = "movieId", required = false) Long movieId){
+        if (movieId != null){
+            return progRepository.findByMovieIdOrderByStartTime(movieId);
+        }
         return progRepository.findAll();
     }
 
