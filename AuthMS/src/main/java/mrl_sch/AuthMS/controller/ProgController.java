@@ -3,7 +3,6 @@ package mrl_sch.AuthMS.controller;
 import mrl_sch.AuthMS.model.Prog;
 import mrl_sch.AuthMS.repository.ProgRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 

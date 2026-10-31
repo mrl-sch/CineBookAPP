@@ -63,10 +63,13 @@ public interface AuthFeignClient {
     @DeleteMapping("/room/{id}")
     void deleteRoom(@PathVariable("id") Long id);
 
-    //SEANCES
+    //SEANCES Et PROG
 
     @GetMapping("/prog")
     List<ProgDTO> getAllProgs();
+
+    @GetMapping("/prog")
+    List<ProgDTO> getProgsByMovie(@RequestParam("movieId") Long movieId);
 
     @GetMapping("/prog/{id}")
     ProgDTO getProgById(@PathVariable("id") Long id);

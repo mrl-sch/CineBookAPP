@@ -27,35 +27,11 @@
             </div>
 
             <div class="Carousel-track" id="carouselTrack">
-                <a class="Carousel-item" th:href="@{/film-detail}">
-                    <img class="Carousel-poster" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Carousel-name">Dune : Deuxième partie</p>
-                    <p class="Carousel-meta">2h46 · Science-fiction</p>
-                </a>
-                <a class="Carousel-item" th:href="@{/film-detail}">
-                    <img class="Carousel-poster" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Carousel-name">Le Comte de Monte-Cristo</p>
-                    <p class="Carousel-meta">2h58 · Aventure</p>
-                </a>
-                <a class="Carousel-item" th:href="@{/film-detail}">
-                    <img class="Carousel-poster" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Carousel-name">Vice-versa 2</p>
-                    <p class="Carousel-meta">1h36 · Animation</p>
-                </a>
-                <a class="Carousel-item" th:href="@{/film-detail}">
-                    <img class="Carousel-poster" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Carousel-name">Gladiator II</p>
-                    <p class="Carousel-meta">2h28 · Action</p>
-                </a>
-                <a class="Carousel-item" th:href="@{/film-detail}">
-                    <img class="Carousel-poster" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Carousel-name">La Petite Vadrouille</p>
-                    <p class="Carousel-meta">1h33 · Comédie</p>
-                </a>
-                <a class="Carousel-item" th:href="@{/film-detail}">
-                    <img class="Carousel-poster" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Carousel-name">Anatomie d'une chute</p>
-                    <p class="Carousel-meta">2h31 · Drame</p>
+                <a class="Carousel-item" th:each="movie : ${movies}" th:href="@{/film/{id}(id=${movie.id})}">
+                    <img class="Carousel-poster" th:src="${movie.posterUrl} ?: @{/img/poster.svg}" alt="">
+                    <p class="Carousel-name" th:text="${movie.title}">Titre</p>
+                    <p class="Carousel-meta" th:if="${movie.duration != null}"
+                       th:text="${movie.duration / 60} + 'h' + ${#numbers.formatInteger(movie.duration % 60, 2)}">2h46</p>
                 </a>
             </div>
         </section>

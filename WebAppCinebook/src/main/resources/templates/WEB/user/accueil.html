@@ -19,13 +19,12 @@
             </div>
         </section>
 
-        <section class="Hero">
-            <img class="Hero-poster" th:src="@{/img/poster.svg}" alt="">
+        <section class="Hero" th:if="${!#lists.isEmpty(movies)}" th:with="featured=${movies[0]}">
+            <img class="Hero-poster" th:src="${featured.posterUrl} ?: @{/img/poster.svg}" alt="">
             <div class="Hero-body">
                 <span class="Hero-tag">À la une</span>
-                <h2 class="Hero-title">Dune : Deuxième partie</h2>
-                <p class="Hero-meta">2h46 · Science-fiction · VF, VOST</p>
-                <a class="Btn sky Hero-btn" th:href="@{/film-detail}">Réserver</a>
+                <h2 class="Hero-title" th:text="${featured.title}">Titre</h2>
+                <a class="Btn sky Hero-btn" th:href="@{/film/{id}(id=${featured.id})}">Réserver</a>
             </div>
         </section>
 
@@ -33,88 +32,47 @@
             <h2 class="Section-title">À l'affiche · <span data-cinema>Cinebook Part-Dieu</span></h2>
 
             <div class="Posters">
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Dune : Deuxième partie</p>
-                    <p class="Poster-meta">2h46 · Science-fiction</p>
-                    <div class="Poster-times">
-                        <span class="Poster-time">14h00</span>
-                        <span class="Poster-time">20h30</span>
-                    </div>
-                </a>
+<!--                <a class="Poster" th:href="@{/film-detail}">-->
+<!--                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">-->
+<!--                    <p class="Poster-title">Dune : Deuxième partie</p>-->
+<!--                    <p class="Poster-meta">2h46 · Science-fiction</p>-->
+<!--                    <div class="Poster-times">-->
+<!--                        <span class="Poster-time">14h00</span>-->
+<!--                        <span class="Poster-time">20h30</span>-->
+<!--                    </div>-->
+<!--                </a>-->
+<!--                -->
 
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Le Comte de Monte-Cristo</p>
-                    <p class="Poster-meta">2h58 · Aventure</p>
-                    <div class="Poster-times">
-                        <span class="Poster-time">17h00</span>
-                    </div>
-                </a>
-
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Vice-versa 2</p>
-                    <p class="Poster-meta">1h36 · Animation</p>
-                    <div class="Poster-times">
-                        <span class="Poster-time">10h30</span>
-                        <span class="Poster-time">13h45</span>
-                    </div>
-                </a>
-
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">La Petite Vadrouille</p>
-                    <p class="Poster-meta">1h33 · Comédie</p>
-                    <div class="Poster-times">
-                        <span class="Poster-time">16h15</span>
-                    </div>
-                </a>
-
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Gladiator II</p>
-                    <p class="Poster-meta">2h28 · Action</p>
-                    <div class="Poster-times">
-                        <span class="Poster-time">19h45</span>
-                        <span class="Poster-time">22h10</span>
-                    </div>
-                </a>
-
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Anatomie d'une chute</p>
-                    <p class="Poster-meta">2h31 · Drame</p>
-                    <div class="Poster-times">
-                        <span class="Poster-time">18h00</span>
-                    </div>
+                <a class="Poster" th:each="movie : ${movies}" th:href="@{/film/{id}(id=${movie.id})}">
+                    <img class="Poster-image" th:src="${movie.posterUrl} ?: @{/img/poster.svg}" alt="">
+                    <p class="Poster-title" th:text="${movie.title}">Titre</p>
                 </a>
             </div>
         </section>
 
-        <section class="Section">
-            <h2 class="Section-title">Bientôt</h2>
+<!--        <section class="Section">-->
+<!--            <h2 class="Section-title">Bientôt</h2>-->
 
-            <div class="Posters">
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Le Règne animal</p>
-                    <p class="Poster-meta">Sortie le 8 octobre</p>
-                </a>
+<!--            <div class="Posters">-->
+<!--                <a class="Poster" th:href="@{/film-detail}">-->
+<!--                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">-->
+<!--                    <p class="Poster-title">Le Règne animal</p>-->
+<!--                    <p class="Poster-meta">Sortie le 8 octobre</p>-->
+<!--                </a>-->
 
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Emilia Pérez</p>
-                    <p class="Poster-meta">Sortie le 15 octobre</p>
-                </a>
+<!--                <a class="Poster" th:href="@{/film-detail}">-->
+<!--                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">-->
+<!--                    <p class="Poster-title">Emilia Pérez</p>-->
+<!--                    <p class="Poster-meta">Sortie le 15 octobre</p>-->
+<!--                </a>-->
 
-                <a class="Poster" th:href="@{/film-detail}">
-                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">
-                    <p class="Poster-title">Nosferatu</p>
-                    <p class="Poster-meta">Sortie le 22 octobre</p>
-                </a>
-            </div>
-        </section>
+<!--                <a class="Poster" th:href="@{/film-detail}">-->
+<!--                    <img class="Poster-image" th:src="@{/img/poster.svg}" alt="">-->
+<!--                    <p class="Poster-title">Nosferatu</p>-->
+<!--                    <p class="Poster-meta">Sortie le 22 octobre</p>-->
+<!--                </a>-->
+<!--            </div>-->
+<!--        </section>-->
     </main>
 
     <script th:src="@{/js/tabbar.js}"></script>

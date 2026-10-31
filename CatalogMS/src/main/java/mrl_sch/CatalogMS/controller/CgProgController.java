@@ -18,7 +18,10 @@ public class CgProgController {
     }
 
     @GetMapping
-    public List<ProgDTO> getUpcomingProgs(){
+    public List<ProgDTO> getUpcomingProgs(@RequestParam(value = "movieId", required = false) Long movieId) {
+        if (movieId != null) {
+            return progService.getUpcomingProgsByMovie(movieId);
+        }
         return progService.getUpcomingProgs();
     }
 

@@ -31,6 +31,10 @@ public class ProgService {
                 .toList();
     }
 
+    public List<ProgDTO> getUpcomingProgsByMovie(Long movieId) {
+        return filterUpcoming(authFeignClient.getProgsByMovie(movieId), LocalDateTime.now());
+    }
+
     public ProgDTO getProgById(Long id) {
         return authFeignClient.getProgById(id);
     }

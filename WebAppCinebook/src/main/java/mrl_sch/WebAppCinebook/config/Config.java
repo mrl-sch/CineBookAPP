@@ -29,7 +29,7 @@ public class Config {
 
         http.authorizeHttpRequests(request -> request
                         .requestMatchers("/css/**", "/js/**", "/img/**", "/error", "/signup").permitAll()
-                        .requestMatchers("/", "/accueil", "/film", "/film-detail", "/cinemas").permitAll()
+                        .requestMatchers("/", "/accueil", "/film/**", "/film-detail", "/cinemas").permitAll()
                         .requestMatchers("/admin/**").hasAnyRole("ADMIN_CINEMA", "SUPER_ADMIN")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
