@@ -44,7 +44,8 @@ public class WebAppController {
     // <editor-fold desc="User">
 
     @GetMapping({"/", "/accueil"})
-    public String accueil(){
+    public String accueil(Model model){
+        model.addAttribute("movies",catalogService.getAllMovies());
         return "WEB/user/accueil";
     }
 

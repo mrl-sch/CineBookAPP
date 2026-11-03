@@ -11,7 +11,7 @@ spring:
   jpa:
     show-sql: true
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
   sql:
     init:
       mode: never
@@ -22,5 +22,6 @@ spring:
       port: 8500
       discovery:
         enabled: true
+        prefer-ip-address: true
         health-check-path: /actuator/health
         health-check-interval: 15s

@@ -1,9 +1,11 @@
 package mrl_sch.AuthMS.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -23,18 +25,15 @@ public class Reservation {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnoreProperties({"password", "cinema"})
     private User user;
 
     @ManyToOne
     @JoinColumn(name = "prog_id", nullable = false)
     private Prog prog;
 
-    @ManyToMany
-    @JoinTable(
-            name = "reservation_seat",
-            joinColumns = @JoinColumn(name = "reservation_id"),
-            inverseJoinColumns = @JoinColumn(name = "seat_id")
-    )
-    private List<Seat> seats;
+    @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    private List<ReservedSeat> reservedSeats = new ArrayList<>();
 
 }
