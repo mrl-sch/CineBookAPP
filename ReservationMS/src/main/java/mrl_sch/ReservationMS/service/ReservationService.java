@@ -20,7 +20,7 @@ public class ReservationService {
         this.authClient = authClient;
     }
 
-    public static int MAX_PLACES = 6;
+    public static final int MAX_PLACES = 6;
 
     //TEST A REFAIRE
 
@@ -36,7 +36,7 @@ public class ReservationService {
         Integer nbPlaces = request.nbPlaces();
 
         //Number of place in room
-        List<Long> chosenSeatIds = new ArrayList<>();
+//        List<Long> chosenSeatIds = new ArrayList<>();
         if (nbPlaces == null || nbPlaces < 1 || nbPlaces > MAX_PLACES) {
             throw new ReservationException(HttpStatus.BAD_REQUEST,
                     "Entre 1 et " + MAX_PLACES + " places par réservation");
@@ -76,6 +76,10 @@ public class ReservationService {
             throw new ReservationException(HttpStatus.BAD_REQUEST, "Séance passée : annulation impossible");
         }
         authClient.deleteReservation(reservationId);
+    }
+
+    public List<ReservationDTO> getUserReservations(Long userId) {
+        return authClient.getReservationsByUser(userId);
     }
 
     private List<Long> findFreeSeatId(ProgDTO prog){
