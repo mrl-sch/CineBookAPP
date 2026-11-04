@@ -13,90 +13,28 @@
     <main>
         <section class="Section">
             <h1 class="Section-title">Mes réservations</h1>
-            <p class="Section-text">Présentez le code-barres à l'entrée de la salle.</p>
 
-            <article class="Ticket">
-                <div class="Ticket-head">
-                    <img class="Ticket-poster" th:src="@{/img/poster.svg}" alt="">
-                    <div>
-                        <h2 class="Ticket-film">Dune : Deuxième partie</h2>
-                        <p class="Ticket-cinema" data-cinema>Cinebook Part-Dieu</p>
-                    </div>
-                </div>
-
-                <div class="Ticket-grid">
-                    <div>
-                        <p class="Ticket-label">Date</p>
-                        <p class="Ticket-value">Mar. 23 sept.</p>
-                    </div>
-                    <div>
-                        <p class="Ticket-label">Heure</p>
-                        <p class="Ticket-value">20h30</p>
-                    </div>
-                    <div>
-                        <p class="Ticket-label">Salle</p>
-                        <p class="Ticket-value">Salle 1 · VF</p>
-                    </div>
-                    <div>
-                        <p class="Ticket-label">Places</p>
-                        <p class="Ticket-value">F7, F8</p>
-                    </div>
-                </div>
-
-                <div class="Ticket-cut"></div>
-
-                <div class="Ticket-code">
-                    <div class="Ticket-bars"></div>
-                    <p class="Ticket-ref">CNBK-4F81-2309</p>
-                </div>
-            </article>
-        </section>
-
-        <section class="Section">
-            <h2 class="Section-title">À venir</h2>
+            <p class="Form-hint" th:if="${success}" th:text="${success}">Succès</p>
+            <p class="Form-hint" th:if="${error}" th:text="${error}">Erreur</p>
 
             <div class="List plain">
-                <article class="Card large">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
+                <article class="Card" th:each="reservation : ${reservations}">
+                    <img class="Card-poster" th:src="${reservation.prog.movie.posterUrl} ?: @{/img/poster.svg}" alt="">
                     <div class="Card-body">
-                        <h3 class="Card-title">Le Comte de Monte-Cristo</h3>
-                        <p class="Card-meta">Mer. 24 sept. · 17h00 · Salle 2 · 1 place</p>
+                        <h2 class="Card-title" th:text="${reservation.prog.movie.title}">Film</h2>
+                        <p class="Card-meta"
+                           th:text="${#temporals.format(reservation.prog.startTime, 'dd/MM/yyyy HH:mm')} + ' · ' + ${reservation.prog.room.name}">Date · Salle</p>
+                        <p class="Card-meta">Sièges :
+                            <span th:each="reserved, stat : ${reservation.reservedSeats}"
+                                  th:text="${reserved.seat.rowLetter + reserved.seat.seatNumber} + (${stat.last} ? '' : ', ')">A1</span>
+                        </p>
                     </div>
-                    <a class="Btn small" th:href="@{/reservations}">Voir le billet</a>
+                    <form th:action="@{/reservations/{id}/annuler(id=${reservation.id})}" method="post">
+                        <button class="Btn small" type="submit">Annuler</button>
+                    </form>
                 </article>
 
-                <article class="Card large">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                    <div class="Card-body">
-                        <h3 class="Card-title">Vice-versa 2</h3>
-                        <p class="Card-meta">Sam. 27 sept. · 13h45 · Salle 3 · 3 places</p>
-                    </div>
-                    <a class="Btn small" th:href="@{/reservations}">Voir le billet</a>
-                </article>
-            </div>
-        </section>
-
-        <section class="Section">
-            <h2 class="Section-title">Passées</h2>
-
-            <div class="List plain">
-                <article class="Card large">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                    <div class="Card-body">
-                        <h3 class="Card-title">Gladiator II</h3>
-                        <p class="Card-meta">Sam. 13 sept. · 19h45 · Salle 1 · 2 places</p>
-                    </div>
-                    <span class="Card-status">Terminée</span>
-                </article>
-
-                <article class="Card large">
-                    <img class="Card-poster" th:src="@{/img/poster.svg}" alt="">
-                    <div class="Card-body">
-                        <h3 class="Card-title">Anatomie d'une chute</h3>
-                        <p class="Card-meta">Ven. 5 sept. · 18h00 · Salle 2 · 1 place</p>
-                    </div>
-                    <span class="Card-status">Terminée</span>
-                </article>
+                <p th:if="${#lists.isEmpty(reservations)}">Aucune réservation pour le moment.</p>
             </div>
         </section>
     </main>
