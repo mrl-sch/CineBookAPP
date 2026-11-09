@@ -36,7 +36,6 @@ public class UserServiceImpl implements IUserService{
             }
 
         } catch (feign.FeignException.NotFound e) {
-            // L'utilisateur n'existe pas : on peut continuer l'inscription.
         }
 
         user.setRole(User.Role.USER);

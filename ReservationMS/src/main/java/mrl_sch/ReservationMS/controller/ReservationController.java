@@ -35,7 +35,7 @@ public class ReservationController {
         return reservationService.getUserReservations(userId);
     }
 
-    @DeleteMapping("/reservatio/{id}")
+    @DeleteMapping("/reservations/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void cancel(@PathVariable("id") Long id, @RequestParam("userId") Long userId ){
         reservationService.cancel(id, userId);

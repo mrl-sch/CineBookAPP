@@ -20,4 +20,7 @@ public interface CatalogFeignClient {
 
     @GetMapping("/api/progs")
     List<ProgDTO> getProgsByMovie(@RequestParam("movieId") Long movieId);
+
+    @GetMapping("/api/progs")
+    List<ProgDTO> getUpcomingProgs();
 }

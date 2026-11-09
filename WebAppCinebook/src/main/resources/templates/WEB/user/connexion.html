@@ -10,70 +10,77 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="bare">
-    <main>
-        <section class="Auth">
-            <div class="Auth-visual">
-                <img class="Auth-image" th:src="@{/img/appareil.jpg}" alt="">
-            </div>
+<main>
+    <section class="Auth">
+        <div class="Auth-visual">
+            <img class="Auth-image" th:src="@{/img/appareil.jpg}" alt="">
+        </div>
 
-            <div class="Auth-bar"></div>
+        <div class="Auth-bar"></div>
 
-            <div class="Auth-panel">
-                <img class="Auth-logo" th:src="@{/img/Cinebook.png}" alt="Cinebook">
+        <div class="Auth-panel">
+            <a th:href="@{/}">
+                <img class="Auth-logo" th:src="@{/img/Cinebook.png}" alt="Cinebook - retour à l'accueil">
+            </a>
 
-                <form class="Form plain" id="loginForm" action="compte.html" method="post">
-                    <h1 class="Form-title">Connexion</h1>
+            <!-- Connexion : envoyé à Spring Security -->
+            <form class="Form plain" id="loginForm" th:action="@{/login}" method="post">
+                <h1 class="Form-title">Connexion</h1>
 
-                    <div class="Form-field">
-                        <label class="Form-label" for="email">Email</label>
-                        <input class="Form-input" type="email" id="email" name="email" autocomplete="email" required>
-                    </div>
+                <p class="Form-hint" th:if="${param.error}">Email ou mot de passe incorrect.</p>
+                <p class="Form-hint" th:if="${param.logout}">Vous êtes déconnecté.</p>
 
-                    <div class="Form-field">
-                        <label class="Form-label" for="motDePasse">Mot de passe</label>
-                        <input class="Form-input" type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required>
-                    </div>
+                <div class="Form-field">
+                    <label class="Form-label" for="email">Email</label>
+                    <input class="Form-input" type="email" id="email" name="email" autocomplete="email" required>
+                </div>
 
-                    <p class="Form-hint"><a class="Crumb-link" th:href="@{/connexion}">Mot de passe oublié ?</a></p>
+                <div class="Form-field">
+                    <label class="Form-label" for="motDePasse">Mot de passe</label>
+                    <input class="Form-input" type="password" id="motDePasse" name="password" autocomplete="current-password" required>
+                </div>
 
-                    <div class="Form-actions">
-                        <button class="Btn sky" type="submit">Se connecter</button>
-                    </div>
-                </form>
+                <div class="Form-actions">
+                    <button class="Btn sky" type="submit">Se connecter</button>
+                </div>
+            </form>
 
-                <form class="Form plain" id="registerForm" action="compte.html" method="post" hidden>
-                    <h1 class="Form-title">Créer un compte</h1>
+            <!-- Inscription : envoyé à ton WebAppController (/signup) -->
+            <form class="Form plain" id="registerForm" th:action="@{/signup}" method="post" hidden>
+                <h1 class="Form-title">Créer un compte</h1>
 
-                    <div class="Form-field">
-                        <label class="Form-label" for="nom">Nom</label>
-                        <input class="Form-input" type="text" id="nom" name="nom" autocomplete="name" required>
-                    </div>
+                <p class="Form-hint" th:if="${param.signupError}">Cet email est déjà utilisé.</p>
 
-                    <div class="Form-field">
-                        <label class="Form-label" for="emailInscription">Email</label>
-                        <input class="Form-input" type="email" id="emailInscription" name="email" autocomplete="email" required>
-                    </div>
+                <div class="Form-field">
+                    <label class="Form-label" for="nom">Nom</label>
+                    <input class="Form-input" type="text" id="nom" name="name" autocomplete="name" required>
+                </div>
 
-                    <div class="Form-field">
-                        <label class="Form-label" for="nouveauMotDePasse">Mot de passe</label>
-                        <input class="Form-input" type="password" id="nouveauMotDePasse" name="motDePasse" autocomplete="new-password" minlength="8" required>
-                    </div>
+                <div class="Form-field">
+                    <label class="Form-label" for="emailInscription">Email</label>
+                    <input class="Form-input" type="email" id="emailInscription" name="email" autocomplete="email" required>
+                </div>
 
-                    <p class="Form-hint">8 caractères minimum.</p>
+                <div class="Form-field">
+                    <label class="Form-label" for="nouveauMotDePasse">Mot de passe</label>
+                    <input class="Form-input" type="password" id="nouveauMotDePasse" name="password" autocomplete="new-password" minlength="8" required>
+                </div>
 
-                    <div class="Form-actions">
-                        <button class="Btn sky" type="submit">Créer mon compte</button>
-                    </div>
-                </form>
+                <p class="Form-hint">8 caractères minimum.</p>
 
-                <p class="Auth-switch">
-                    <span id="switchText">Je n'ai pas de compte.</span>
-                    <button class="Auth-link" type="button" id="switchAuth">Créer un compte</button>
-                </p>
-            </div>
-        </section>
-    </main>
+                <div class="Form-actions">
+                    <button class="Btn sky" type="submit">Créer mon compte</button>
+                </div>
+            </form>
 
-    <script th:src="@{/js/connexion.js}"></script>
+            <p class="Auth-switch">
+                <span id="switchText">Je n'ai pas de compte.</span>
+                <button class="Auth-link" type="button" id="switchAuth">Créer un compte</button>
+            </p>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/js/connexion.js}"></script>
 </body>
 </html>

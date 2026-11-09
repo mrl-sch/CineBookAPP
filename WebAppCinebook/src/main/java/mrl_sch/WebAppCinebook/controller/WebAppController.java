@@ -59,6 +59,7 @@ public class WebAppController {
     @GetMapping("/film")
     public String films(Model model) {
         model.addAttribute("movies", catalogService.getAllMovies());
+        model.addAttribute("progsByMovie", catalogService.getProgsByMovieId());
         return "WEB/user/film";
     }
 
@@ -115,7 +116,11 @@ public class WebAppController {
     }
 
     @GetMapping("/compte")
-    public String compte() { return "WEB/user/compte"; }
+    public String compte(@AuthenticationPrincipal UserDetails userDetails, Model model) {
+        model.addAttribute("email", userDetails.getUsername());
+        model.addAttribute("roles", userDetails.getAuthorities());
+        return "WEB/user/compte";
+    }
 
     // </editor-fold>
 

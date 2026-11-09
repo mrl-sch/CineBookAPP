@@ -13,61 +13,39 @@
     <main>
         <p class="Crumb">
             <a class="Crumb-link" th:href="@{/film}">Films</a> &gt;
-            <span class="Crumb-current">Dune : Deuxième partie</span>
+            <span class="Crumb-current" th:text="${movie.title}">Titre</span>
         </p>
 
         <section class="Sheet">
-            <img class="Sheet-poster" th:src="@{/img/poster.svg}" alt="Affiche de Dune : Deuxième partie">
+            <img class="Sheet-poster" th:src="${movie.posterUrl} ?: @{/img/poster.svg}"
+                 th:alt="'Affiche de ' + ${movie.title}">
 
             <div class="Sheet-intro">
-                <h1 class="Sheet-title">Dune : Deuxième partie</h1>
-                <p class="Sheet-meta">2h46 · Science-fiction · Sorti le 28 février 2024</p>
-                <div class="Sheet-tags">
-                    <span class="Sheet-tag">VF</span>
-                    <span class="Sheet-tag">VOST</span>
-                    <span class="Sheet-tag">Tous publics</span>
-                </div>
+                <h1 class="Sheet-title" th:text="${movie.title}">Titre</h1>
+                <p class="Sheet-meta" th:if="${movie.duration != null}"
+                   th:text="${movie.duration / 60} + 'h' + ${#numbers.formatInteger(movie.duration % 60, 2)}">2h46</p>
             </div>
 
             <div class="Sheet-about">
-                <p class="Sheet-text">Paul Atréides s'allie aux Fremen pour venger la mort des siens. Devenu malgré lui le chef d'une rébellion qui le dépasse, il doit choisir entre l'amour de Chani et le destin qu'on lui prédit — celui d'un messie qui embraserait l'univers connu.</p>
-                <p class="Sheet-credits">Réalisation Denis Villeneuve · Avec Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem, Austin Butler</p>
+                <p class="Sheet-text" th:text="${movie.description}">Synopsis</p>
             </div>
         </section>
 
         <section class="Section">
-            <h2 class="Section-title">Séances · <span data-cinema>Cinebook Part-Dieu</span></h2>
-
-            <nav class="Chips inline">
-                <a class="Chips-item active" th:href="@{/film-detail}">Aujourd'hui</a>
-                <a class="Chips-item" th:href="@{/film-detail}">Mar. 23</a>
-                <a class="Chips-item" th:href="@{/film-detail}">Mer. 24</a>
-                <a class="Chips-item" th:href="@{/film-detail}">Jeu. 25</a>
-                <a class="Chips-item" th:href="@{/film-detail}">Ven. 26</a>
-                <a class="Chips-item" th:href="@{/film-detail}">Sam. 27</a>
-            </nav>
-
+            <h2 class="Section-title">Séances à venir</h2>
             <div class="Showtimes">
                 <div class="Showtimes-group">
-                    <h3 class="Showtimes-label">Version française</h3>
                     <div class="Poster-times">
-                        <a class="Poster-time stacked" th:href="@{/reserver}">11h15<small>Salle 1</small></a>
-                        <a class="Poster-time stacked" th:href="@{/reserver}">14h00<small>Salle 1</small></a>
-                        <span class="Poster-time stacked full">17h30<small>Complet</small></span>
-                        <a class="Poster-time stacked" th:href="@{/reserver}">20h30<small>Salle 1</small></a>
+                        <a class="Poster-time stacked" th:each="prog : ${progs}"
+                           th:href="@{/reserver(progId=${prog.id})}">
+                            <span th:text="${#temporals.format(prog.startTime, 'dd/MM HH:mm')}">14:00</span>
+                            <small th:text="${prog.room.name}">Salle 1</small>
+                        </a>
                     </div>
-                </div>
-
-                <div class="Showtimes-group">
-                    <h3 class="Showtimes-label">Version originale sous-titrée</h3>
-                    <div class="Poster-times">
-                        <a class="Poster-time stacked" th:href="@{/reserver}">13h45<small>Salle 2</small></a>
-                        <a class="Poster-time stacked" th:href="@{/reserver}">21h45<small>Salle 2</small></a>
-                    </div>
+                    <p th:if="${#lists.isEmpty(progs)}">Aucune séance à venir.</p>
                 </div>
             </div>
         </section>
-    </main>
 
     <script th:src="@{/js/tabbar.js}"></script>
 </body>
