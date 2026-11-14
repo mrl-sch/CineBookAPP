@@ -1,0 +1,19 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: "AvisMS"
+  mongodb:
+    host: localhost
+    port: 27017
+    database: cinebook
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 15s
+        health-check-critical-timeout: 30s

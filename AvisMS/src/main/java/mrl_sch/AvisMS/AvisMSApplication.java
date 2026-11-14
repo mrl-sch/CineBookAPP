@@ -1,13 +1,13 @@
-package com.mrl_sch.SpringMongoDb;
+package mrl_sch.AvisMS;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SpringMongoDbApplication {
+public class AvisMSApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringMongoDbApplication.class, args);
+		SpringApplication.run(AvisMSApplication.class, args);
 	}
 
 }

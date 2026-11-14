@@ -10,11 +10,7 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD}
     ports:
       - "3308:3306"
-  #    volumes:
-  #      - mysql_data:/var/lib/mysql
-  #
-  #volumes:
-  #  mysql_data:
+
   consul:
     image: hashicorp/consul:1.17
     container_name: consul
@@ -27,12 +23,21 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
-    #    depends_on:
-    #      configserver:
-    #        condition: service_healthy
     extends:
       file: common-config.yml
       service: network-deploy-service
+
+  mongo:
+    image: mongo:7
+    container_name: cinebook-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
 
 networks:
   cinebook:
