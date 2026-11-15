@@ -30,6 +30,7 @@ public class Config {
         http.authorizeHttpRequests(request -> request
                         .requestMatchers("/css/**", "/js/**", "/img/**", "/error", "/signup").permitAll()
                         .requestMatchers("/", "/accueil", "/film/**", "/film-detail", "/cinemas").permitAll()
+                        .requestMatchers("/mentions-legales", "/cgu", "/confidentialite").permitAll()
                         .requestMatchers("/admin/**").hasAnyRole("ADMIN_CINEMA", "SUPER_ADMIN")
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())

@@ -2,7 +2,7 @@ server:
   port: 8087
 spring:
   application:
-    name: "AvisMS"
+    name: "ReviewMS"
   mongodb:
     host: localhost
     port: 27017

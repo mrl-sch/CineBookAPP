@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<th:block th:fragment="footer">
+    <footer class="Footer">
+        <img class="Footer-logo" th:src="@{/img/Cinebook.png}" alt="Cinebook">
+        <nav class="Footer-links" aria-label="Liens légaux">
+            <a class="Footer-link" th:href="@{/mentions-legales}">Mentions légales</a>
+            <a class="Footer-link" th:href="@{/cgu}">CGU</a>
+            <a class="Footer-link" th:href="@{/confidentialite}">Confidentialité</a>
+            <button class="Footer-link" type="button" id="cookieSettings">Gérer les cookies</button>
+        </nav>
+        <p class="Footer-copy">© 2026 Cinebook</p>
+    </footer>
+
+    <div class="Cookie" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" hidden>
+        <p class="Cookie-title" id="cookieTitle">Cookies</p>
+        <p class="Cookie-text">
+            Cinebook utilise un cookie de session pour vous garder connecté et mémorise votre cinéma préféré sur cet appareil.
+            <a class="Cookie-link" th:href="@{/confidentialite}">En savoir plus</a>
+        </p>
+        <div class="Cookie-actions">
+            <button class="Btn small" type="button" id="cookieRefuse">Refuser</button>
+            <button class="Btn small sky" type="button" id="cookieAccept">Accepter</button>
+        </div>
+    </div>
+
+    <script th:src="@{/js/cookies.js}"></script>
+</th:block>
+
+</body>
+</html>

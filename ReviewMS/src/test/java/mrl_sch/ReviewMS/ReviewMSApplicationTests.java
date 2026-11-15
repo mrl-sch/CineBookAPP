@@ -1,10 +1,10 @@
-package mrl_sch.AvisMS;
+package mrl_sch.ReviewMS;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class AvisMSApplicationTests {
+class ReviewMSApplicationTests {
 
 	@Test
 	void contextLoads() {

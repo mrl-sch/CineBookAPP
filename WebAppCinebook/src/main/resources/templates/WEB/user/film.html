@@ -74,10 +74,12 @@
             </article>
 
 
-            <p th:if="${#lists.isEmpty(movies)}">Aucun film à l'affiche.</p>
+            <p class="Empty" th:if="${#lists.isEmpty(movies)}">Aucun film à l'affiche.</p>
         </div>
     </section>
 </main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
 <script th:src="@{/js/tabbar.js}"></script>
 <script th:src="@{/js/carousel.js}"></script>

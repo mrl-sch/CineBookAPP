@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>mrl_sch</groupId>
-	<artifactId>AvisMS</artifactId>
+	<artifactId>ReviewMS</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

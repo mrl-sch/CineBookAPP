@@ -14,14 +14,18 @@
         <section class="Section">
             <h1 class="Section-title">Mes réservations</h1>
 
-            <p class="Form-hint" th:if="${success}" th:text="${success}">Succès</p>
-            <p class="Form-hint" th:if="${error}" th:text="${error}">Erreur</p>
+            <p class="Notice success" th:if="${success}" th:text="${success}">Succès</p>
+            <p class="Notice error" th:if="${error}" th:text="${error}">Erreur</p>
+        </section>
+
+        <section class="Section">
+            <h2 class="Section-title">À venir</h2>
 
             <div class="List plain">
-                <article class="Card" th:each="reservation : ${reservations}">
+                <article class="Card" th:each="reservation : ${upcomingReservations}">
                     <img class="Card-poster" th:src="${reservation.prog.movie.posterUrl} ?: @{/img/poster.svg}" alt="">
                     <div class="Card-body">
-                        <h2 class="Card-title" th:text="${reservation.prog.movie.title}">Film</h2>
+                        <h3 class="Card-title" th:text="${reservation.prog.movie.title}">Film</h3>
                         <p class="Card-meta"
                            th:text="${#temporals.format(reservation.prog.startTime, 'dd/MM/yyyy HH:mm')} + ' · ' + ${reservation.prog.room.name}">Date · Salle</p>
                         <p class="Card-meta">Sièges :
@@ -34,10 +38,29 @@
                     </form>
                 </article>
 
-                <p th:if="${#lists.isEmpty(reservations)}">Aucune réservation pour le moment.</p>
+                <p class="Empty" th:if="${#lists.isEmpty(upcomingReservations)}">Aucune réservation à venir.</p>
+            </div>
+        </section>
+
+        <section class="Section">
+            <h2 class="Section-title">Passées</h2>
+
+            <div class="List plain">
+                <article class="Card past" th:each="reservation : ${pastReservations}">
+                    <img class="Card-poster" th:src="${reservation.prog.movie.posterUrl} ?: @{/img/poster.svg}" alt="">
+                    <div class="Card-body">
+                        <h3 class="Card-title" th:text="${reservation.prog.movie.title}">Film</h3>
+                        <p class="Card-meta"
+                           th:text="${#temporals.format(reservation.prog.startTime, 'dd/MM/yyyy HH:mm')} + ' · ' + ${reservation.prog.room.name}">Date · Salle</p>
+                    </div>
+                </article>
+
+                <p class="Empty" th:if="${#lists.isEmpty(pastReservations)}">Aucune réservation passée.</p>
             </div>
         </section>
     </main>
+
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
     <script th:src="@{/js/tabbar.js}"></script>
 </body>

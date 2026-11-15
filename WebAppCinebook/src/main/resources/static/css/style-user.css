@@ -8,7 +8,13 @@
   display: none !important;
 }
 
+html {
+  scroll-padding-top: 90px;
+}
+
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100vh;
   font-family: "Work Sans", Arial, sans-serif;
@@ -17,6 +23,17 @@ body {
 
 img {
   max-width: 100%;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 50px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #AAD4E9;
+  outline-offset: 2px;
 }
 
 .Topbar {
@@ -239,6 +256,33 @@ img {
   gap: 12px;
 }
 
+.Notice {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-left: 3px solid #AAD4E9;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #FFFFFF;
+  background-color: rgba(170, 212, 233, 0.1);
+}
+.Notice.success {
+  border-color: #4ADE80;
+  background-color: rgba(74, 222, 128, 0.1);
+}
+.Notice.error {
+  border-color: #F87171;
+  background-color: rgba(248, 113, 113, 0.1);
+}
+
+.Empty {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(219, 219, 219, 0.6);
+}
+.Empty a {
+  color: #AAD4E9;
+}
+
 .Search {
   height: 42px;
   min-width: 220px;
@@ -247,7 +291,14 @@ img {
 .List.plain {
   height: auto;
   padding: 20px 0 0;
+  overflow: visible;
   background: none;
+}
+.List + .Form {
+  margin-top: 30px;
+}
+.List + .Empty {
+  margin-top: 25px;
 }
 
 .List {
@@ -322,6 +373,15 @@ img {
   margin: 4px 0 0;
   font-size: 14px;
   color: #DBDBDB;
+}
+.Card-text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #DBDBDB;
+}
+.Card.past {
+  opacity: 0.55;
 }
 .Card-status {
   display: flex;
@@ -842,8 +902,10 @@ img {
 .Carousel-track {
   display: flex;
   gap: 15px;
-  padding-bottom: 6px;
+  margin-inline: -6px;
+  padding: 6px 6px 10px;
   overflow-x: auto;
+  scroll-padding-inline: 6px;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -1344,22 +1406,6 @@ img {
   cursor: pointer;
 }
 
-/*Footer*/
-
-.Footer {
-  margin-top: 3rem;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  font-size: 0.85rem;
-  opacity: 0.8;
-}
-.Footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
 @media screen and (min-width: 992px) {
   .Auth {
     display: grid;
@@ -1385,11 +1431,136 @@ img {
     margin-bottom: 40px;
   }
 }
+.Footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  background-color: #0B0B0F;
+}
+.Footer-logo {
+  width: 110px;
+  opacity: 0.8;
+}
+.Footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+}
+.Footer-link {
+  padding: 0;
+  border: none;
+  font-family: "Work Sans", Arial, sans-serif;
+  font-size: 13px;
+  color: #DBDBDB;
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+.Footer-link:hover {
+  color: #AAD4E9;
+}
+.Footer-copy {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(219, 219, 219, 0.5);
+}
+
+.Cookie {
+  position: fixed;
+  right: 12px;
+  bottom: 85px;
+  left: 12px;
+  z-index: 300;
+  padding: 18px 20px;
+  border: 1px solid rgba(170, 212, 233, 0.25);
+  border-radius: 14px;
+  background-color: #15151A;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.Cookie-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.Cookie-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #DBDBDB;
+}
+.Cookie-link {
+  color: #AAD4E9;
+}
+.Cookie-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.Legal {
+  max-width: 760px;
+  padding: 30px 20px 0;
+}
+.Legal-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.Legal-update {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(219, 219, 219, 0.6);
+}
+.Legal-heading {
+  margin: 32px 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #AAD4E9;
+}
+.Legal-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #DBDBDB;
+}
+.Legal-link {
+  color: #AAD4E9;
+}
+
+@media screen and (min-width: 992px) {
+  .Footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 30px 40px;
+  }
+  .Cookie {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    max-width: 420px;
+  }
+  .Legal {
+    margin: 0 auto;
+    padding: 50px 40px 0;
+  }
+  .Legal-title {
+    font-size: 34px;
+  }
+}
 body {
   padding-bottom: 80px;
   background-color: #0B0B0F;
 }
 body.bare {
+  padding-bottom: 0;
+}
+body.bare main {
   padding-bottom: 0;
 }
 

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Conditions générales d'utilisation</title>
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="legal">
+<main>
+    <article class="Legal">
+        <h1 class="Legal-title">Conditions générales d'utilisation</h1>
+        <p class="Legal-update">Dernière mise à jour : 15 novembre 2026</p>
+
+        <h2 class="Legal-heading">1. Objet</h2>
+        <p class="Legal-text">Les présentes conditions encadrent l'utilisation du site Cinebook, qui permet de consulter les films à l'affiche, de réserver des places et de publier des avis.</p>
+
+        <h2 class="Legal-heading">2. Compte utilisateur</h2>
+        <p class="Legal-text">La réservation et le dépôt d'avis nécessitent un compte. Vous vous engagez à fournir une adresse email valide et à garder votre mot de passe confidentiel. Toute action réalisée depuis votre compte est réputée faite par vous.</p>
+
+        <h2 class="Legal-heading">3. Réservations</h2>
+        <p class="Legal-text">Une réservation compte entre 1 et 6 places pour une même séance. Les sièges sont attribués automatiquement selon les places disponibles. Une réservation peut être annulée depuis la page « Mes réservations » tant que la séance n'a pas commencé.</p>
+
+        <h2 class="Legal-heading">4. Avis</h2>
+        <p class="Legal-text">Chaque utilisateur peut publier un seul avis par film, composé d'une note de 1 à 5 et d'un commentaire facultatif de 500 caractères maximum. Les propos injurieux, discriminatoires ou hors sujet peuvent être supprimés sans préavis.</p>
+
+        <h2 class="Legal-heading">5. Suspension du compte</h2>
+        <p class="Legal-text">En cas de non-respect des présentes conditions, Cinebook se réserve le droit de suspendre ou de supprimer un compte.</p>
+
+        <h2 class="Legal-heading">6. Modification des conditions</h2>
+        <p class="Legal-text">Ces conditions peuvent évoluer. La version applicable est celle affichée sur cette page au moment de votre utilisation du site.</p>
+    </article>
+</main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+<script th:src="@{/js/tabbar.js}"></script>
+</body>
+</html>

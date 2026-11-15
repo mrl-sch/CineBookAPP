@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Politique de confidentialité</title>
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="legal">
+<main>
+    <article class="Legal">
+        <h1 class="Legal-title">Politique de confidentialité</h1>
+        <p class="Legal-update">Dernière mise à jour : 15 novembre 2026</p>
+
+        <h2 class="Legal-heading">Données collectées</h2>
+        <p class="Legal-text">Lors de la création de votre compte, nous enregistrons votre nom, votre adresse email et votre mot de passe sous forme chiffrée. Nous conservons également l'historique de vos réservations et les avis que vous publiez.</p>
+
+        <h2 class="Legal-heading">Utilisation des données</h2>
+        <p class="Legal-text">Ces données servent uniquement à gérer votre compte, vos réservations et l'affichage de vos avis. Elles ne sont ni revendues ni transmises à des tiers.</p>
+
+        <h2 class="Legal-heading">Cookies et stockage local</h2>
+        <p class="Legal-text">Le site utilise un cookie de session, indispensable pour rester connecté. Si vous acceptez, votre cinéma préféré est aussi mémorisé dans le navigateur pour vos prochaines visites. Si vous refusez, ce choix n'est conservé que le temps de la visite.</p>
+        <p class="Legal-text">Vous pouvez modifier votre choix à tout moment avec le lien « Gérer les cookies » en bas de page.</p>
+
+        <h2 class="Legal-heading">Durée de conservation</h2>
+        <p class="Legal-text">Les données du compte sont conservées tant que le compte est actif. Elles sont supprimées sur simple demande.</p>
+
+        <h2 class="Legal-heading">Vos droits</h2>
+        <p class="Legal-text">Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour l'exercer, écrivez à <a class="Legal-link" href="mailto:contact@cinebook.fr">contact@cinebook.fr</a>.</p>
+    </article>
+</main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+<script th:src="@{/js/tabbar.js}"></script>
+</body>
+</html>

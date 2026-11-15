@@ -23,12 +23,12 @@
                 <img class="Auth-logo" th:src="@{/img/Cinebook.png}" alt="Cinebook - retour à l'accueil">
             </a>
 
-            <!-- Connexion : envoyé à Spring Security -->
+            <!-- POST /login is handled by Spring Security form login -->
             <form class="Form plain" id="loginForm" th:action="@{/login}" method="post">
                 <h1 class="Form-title">Connexion</h1>
 
-                <p class="Form-hint" th:if="${param.error}">Email ou mot de passe incorrect.</p>
-                <p class="Form-hint" th:if="${param.logout}">Vous êtes déconnecté.</p>
+                <p class="Notice error" th:if="${param.error}">Email ou mot de passe incorrect.</p>
+                <p class="Notice success" th:if="${param.logout}">Vous êtes déconnecté.</p>
 
                 <div class="Form-field">
                     <label class="Form-label" for="email">Email</label>
@@ -45,11 +45,10 @@
                 </div>
             </form>
 
-            <!-- Inscription : envoyé à ton WebAppController (/signup) -->
             <form class="Form plain" id="registerForm" th:action="@{/signup}" method="post" hidden>
                 <h1 class="Form-title">Créer un compte</h1>
 
-                <p class="Form-hint" th:if="${param.signupError}">Cet email est déjà utilisé.</p>
+                <p class="Notice error" th:if="${param.signupError}">Cet email est déjà utilisé.</p>
 
                 <div class="Form-field">
                     <label class="Form-label" for="nom">Nom</label>
@@ -80,6 +79,8 @@
         </div>
     </section>
 </main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
 <script th:src="@{/js/connexion.js}"></script>
 </body>

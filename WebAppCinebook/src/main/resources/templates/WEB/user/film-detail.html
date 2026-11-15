@@ -3,50 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinebook - Dune : Deuxième partie</title>
+    <title th:text="'Cinebook - ' + ${movie.title}">Cinebook - Film</title>
     <link rel="stylesheet" th:href="@{/css/style-user.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-page="film">
-    <main>
-        <p class="Crumb">
-            <a class="Crumb-link" th:href="@{/film}">Films</a> &gt;
-            <span class="Crumb-current" th:text="${movie.title}">Titre</span>
-        </p>
+<main>
+    <p class="Crumb">
+        <a class="Crumb-link" th:href="@{/film}">Films</a> &gt;
+        <span class="Crumb-current" th:text="${movie.title}">Titre</span>
+    </p>
 
-        <section class="Sheet">
-            <img class="Sheet-poster" th:src="${movie.posterUrl} ?: @{/img/poster.svg}"
-                 th:alt="'Affiche de ' + ${movie.title}">
+    <section class="Sheet">
+        <img class="Sheet-poster" th:src="${movie.posterUrl} ?: @{/img/poster.svg}"
+             th:alt="'Affiche de ' + ${movie.title}">
 
-            <div class="Sheet-intro">
-                <h1 class="Sheet-title" th:text="${movie.title}">Titre</h1>
-                <p class="Sheet-meta" th:if="${movie.duration != null}"
-                   th:text="${movie.duration / 60} + 'h' + ${#numbers.formatInteger(movie.duration % 60, 2)}">2h46</p>
-            </div>
+        <div class="Sheet-intro">
+            <h1 class="Sheet-title" th:text="${movie.title}">Titre</h1>
+            <p class="Sheet-meta" th:if="${movie.duration != null}"
+               th:text="${movie.duration / 60} + 'h' + ${#numbers.formatInteger(movie.duration % 60, 2)}">2h46</p>
+        </div>
 
-            <div class="Sheet-about">
-                <p class="Sheet-text" th:text="${movie.description}">Synopsis</p>
-            </div>
-        </section>
+        <div class="Sheet-about">
+            <p class="Sheet-text" th:text="${movie.description}">Synopsis</p>
+        </div>
+    </section>
 
-        <section class="Section">
-            <h2 class="Section-title">Séances à venir</h2>
-            <div class="Showtimes">
-                <div class="Showtimes-group">
-                    <div class="Poster-times">
-                        <a class="Poster-time stacked" th:each="prog : ${progs}"
-                           th:href="@{/reserver(progId=${prog.id})}">
-                            <span th:text="${#temporals.format(prog.startTime, 'dd/MM HH:mm')}">14:00</span>
-                            <small th:text="${prog.room.name}">Salle 1</small>
-                        </a>
-                    </div>
-                    <p th:if="${#lists.isEmpty(progs)}">Aucune séance à venir.</p>
+    <section class="Section">
+        <h2 class="Section-title">Séances à venir</h2>
+        <div class="Showtimes">
+            <div class="Showtimes-group">
+                <div class="Poster-times">
+                    <a class="Poster-time stacked" th:each="prog : ${progs}"
+                       th:href="@{/reserver(progId=${prog.id})}">
+                        <span th:text="${#temporals.format(prog.startTime, 'dd/MM HH:mm')}">14:00</span>
+                        <small th:text="${prog.room.name}">Salle 1</small>
+                    </a>
                 </div>
+                <p class="Empty" th:if="${#lists.isEmpty(progs)}">Aucune séance à venir.</p>
             </div>
-        </section>
+        </div>
+    </section>
 
-    <script th:src="@{/js/tabbar.js}"></script>
+    <section class="Section">
+        <h2 class="Section-title">Avis des spectateurs</h2>
+
+        <p class="Section-text" th:if="${averageRating != null}"
+           th:text="'Note moyenne : ' + ${#numbers.formatDecimal(averageRating, 1, 1)} + ' / 5 (' + ${#lists.size(reviews)} + ' avis)'">Note moyenne</p>
+
+        <p class="Notice success" th:if="${success}" th:text="${success}">Succès</p>
+        <p class="Notice error" th:if="${error}" th:text="${error}">Erreur</p>
+
+        <div class="List plain">
+            <article class="Card" th:each="review : ${reviews}">
+                <div class="Card-body">
+                    <h3 class="Card-title" th:text="${review.userName} + ' · ' + ${review.rating} + '/5'">Sacha · 4/5</h3>
+                    <p class="Card-meta" th:text="${#temporals.format(review.createdAt, 'dd/MM/yyyy')}">Date</p>
+                    <p class="Card-text" th:text="${review.comment}">Commentaire</p>
+                </div>
+            </article>
+
+            <p class="Empty" th:if="${#lists.isEmpty(reviews)}">Aucun avis pour le moment.</p>
+        </div>
+
+        <form class="Form" th:if="${connected}" th:action="@{/film/{id}/avis(id=${movie.id})}" method="post">
+            <h3 class="Form-title">Donner mon avis</h3>
+
+            <div class="Form-field">
+                <label class="Form-label" for="rating">Note</label>
+                <select class="Form-input" id="rating" name="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Très bien</option>
+                    <option value="3">3 - Bien</option>
+                    <option value="2">2 - Moyen</option>
+                    <option value="1">1 - Décevant</option>
+                </select>
+            </div>
+
+            <div class="Form-field">
+                <label class="Form-label" for="comment">Commentaire (facultatif)</label>
+                <textarea class="Form-input" id="comment" name="comment" maxlength="500" rows="3"></textarea>
+            </div>
+
+            <button class="Btn sky" type="submit">Publier</button>
+        </form>
+
+        <p class="Empty" th:unless="${connected}">
+            <a th:href="@{/login}">Connectez-vous</a> pour donner votre avis.
+        </p>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+<script th:src="@{/js/tabbar.js}"></script>
 </body>
 </html>

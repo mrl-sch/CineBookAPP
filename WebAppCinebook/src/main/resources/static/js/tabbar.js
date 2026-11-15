@@ -17,16 +17,20 @@ const CINEMAS = [
 
 const page = document.body.dataset.page;
 
+function PreferenceStorage() {
+    return localStorage.getItem("cookieConsent") === "refused" ? sessionStorage : localStorage;
+}
+
 function FavoriteCinema() {
     const saved = CINEMAS.find(function (cinema) {
-        return cinema.id === Number(localStorage.getItem("cinemaId"));
+        return cinema.id === Number(PreferenceStorage().getItem("cinemaId"));
     });
 
     return saved || CINEMAS[0];
 }
 
 function SaveFavoriteCinema(id) {
-    localStorage.setItem("cinemaId", id);
+    PreferenceStorage().setItem("cinemaId", id);
 }
 
 function TabLinks() {

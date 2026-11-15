@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Mentions légales</title>
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="legal">
+<main>
+    <article class="Legal">
+        <h1 class="Legal-title">Mentions légales</h1>
+        <p class="Legal-update">Dernière mise à jour : 15 novembre 2026</p>
+
+        <h2 class="Legal-heading">Éditeur du site</h2>
+        <p class="Legal-text">Cinebook est un projet réalisé dans le cadre d'une formation. Le site n'a pas de vocation commerciale et aucune vente réelle n'y est effectuée.</p>
+        <p class="Legal-text">Contact : <a class="Legal-link" href="mailto:contact@cinebook.fr">contact@cinebook.fr</a></p>
+
+        <h2 class="Legal-heading">Hébergement</h2>
+        <p class="Legal-text">L'application est hébergée sur un environnement de développement privé, déployé à l'aide de conteneurs Docker.</p>
+
+        <h2 class="Legal-heading">Propriété intellectuelle</h2>
+        <p class="Legal-text">Le nom Cinebook, le logo et la charte graphique sont la propriété de l'équipe du projet. Les affiches et visuels des films restent la propriété de leurs ayants droit respectifs.</p>
+
+        <h2 class="Legal-heading">Responsabilité</h2>
+        <p class="Legal-text">Les horaires, salles et disponibilités affichés sont donnés à titre indicatif. Cinebook ne saurait être tenu responsable d'une interruption du service ou d'une erreur d'affichage.</p>
+    </article>
+</main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+<script th:src="@{/js/tabbar.js}"></script>
+</body>
+</html>

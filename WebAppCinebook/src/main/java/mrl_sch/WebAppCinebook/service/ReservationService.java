@@ -8,6 +8,7 @@ import mrl_sch.WebAppCinebook.service.client.CinebookFeignClient;
 import mrl_sch.WebAppCinebook.service.client.ReservationFeignClient;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -36,6 +37,20 @@ public class ReservationService {
 
     public List<ReservationDTO> getMyReservations(String email){
         return reservationFeignClient.getUserReservations(getUserId(email));
+    }
+
+    public List<ReservationDTO> filterUpcoming(List<ReservationDTO> reservations) {
+        LocalDateTime now = LocalDateTime.now();
+        return reservations.stream()
+                .filter(reservation -> reservation.getProg().getStartTime().isAfter(now))
+                .toList();
+    }
+
+    public List<ReservationDTO> filterPast(List<ReservationDTO> reservations) {
+        LocalDateTime now = LocalDateTime.now();
+        return reservations.stream()
+                .filter(reservation -> !reservation.getProg().getStartTime().isAfter(now))
+                .toList();
     }
 
     public void cancel(String email, Long reservationId) {
