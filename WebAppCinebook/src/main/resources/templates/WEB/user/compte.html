@@ -14,29 +14,42 @@
     <section class="Section">
         <h1 class="Section-title">Mon compte</h1>
 
-        <div class="Form plain">
-            <div class="Form-field">
-                <span class="Form-label">Email</span>
-                <p th:text="${email}">email@exemple.fr</p>
-            </div>
+        <div class="List plain">
+            <article class="Card">
+                <img class="Card-logo" th:src="@{/img/Avatar.png}" alt="">
+                <div class="Card-body">
+                    <h2 class="Card-title" th:text="${email}">email@exemple.fr</h2>
+                    <p class="Card-meta">
+                        <span th:each="role, stat : ${roles}"
+                              th:text="${#strings.replace(role.authority, 'ROLE_', '')} + (${stat.last} ? '' : ', ')">USER</span>
+                    </p>
+                </div>
+            </article>
 
-            <div class="Form-field">
-                <span class="Form-label">Rôle</span>
-                <p>
-                        <span th:each="role : ${roles}"
-                              th:text="${#strings.replace(role.authority, 'ROLE_', '')}">USER</span>
-                </p>
-            </div>
+            <article class="Card">
+                <div class="Card-body">
+                    <h3 class="Card-title">Mon cinéma</h3>
+                    <p class="Card-meta" data-cinema>Cinebook Part-Dieu</p>
+                </div>
+                <a class="Btn small" th:href="@{/cinemas}">Changer</a>
+            </article>
 
-            <div class="Form-actions">
-                <a class="Btn sky" th:href="@{/reservations}">Mes réservations</a>
-            </div>
-
-
-            <form th:action="@{/logout}" method="post">
-                <button class="Btn" type="submit">Se déconnecter</button>
-            </form>
+            <article class="Card">
+                <div class="Card-body">
+                    <h3 class="Card-title">Mes réservations</h3>
+                    <p class="Card-meta">Séances à venir et historique</p>
+                </div>
+                <a class="Btn small" th:href="@{/reservations}">Voir</a>
+            </article>
         </div>
+    </section>
+
+    <section class="Section">
+        <form class="Form" th:action="@{/logout}" method="post">
+            <div class="Form-actions">
+                <button class="Btn" type="submit">Se déconnecter</button>
+            </div>
+        </form>
     </section>
 </main>
 

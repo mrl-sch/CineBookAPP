@@ -1,10 +1,10 @@
 const BASE = "/";
 
 const TABS = [
-    { page: "accueil", label: "Accueil" },
-    { page: "film", label: "Films" },
-    { page: "reservations", label: "Réservations" },
-    { page: "compte", label: "Compte" }
+    { page: "accueil", label: "Accueil", icon: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>' },
+    { page: "film", label: "Films", icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18"/>' },
+    { page: "reservations", label: "Réservations", icon: '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/>' },
+    { page: "compte", label: "Compte", icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' }
 ];
 
 const CINEMAS = [
@@ -36,7 +36,10 @@ function SaveFavoriteCinema(id) {
 function TabLinks() {
     return TABS.map(function (tab) {
         const state = tab.page === page ? " active" : "";
-        return `<a href="/${tab.page}" class="Tabbar-link${state}">${tab.label}</a>`;
+        return `<a href="/${tab.page}" class="Tabbar-link${state}" aria-label="${tab.label}">
+                    <svg class="Tabbar-icon" viewBox="0 0 24 24" aria-hidden="true">${tab.icon}</svg>
+                    <span class="Tabbar-label">${tab.label}</span>
+                </a>`;
     }).join("");
 }
 
@@ -45,7 +48,9 @@ function BuildTopbar() {
 
     document.body.insertAdjacentHTML("afterbegin", `
         <header class="Topbar">
-            <img class="Topbar-logo" src="${BASE}img/Cinebook.png" alt="Cinebook">
+            <a class="Topbar-home" href="/" aria-label="Cinebook - accueil">
+                <img class="Topbar-logo" src="${BASE}img/Cinebook.png" alt="Cinebook">
+            </a>
             <nav class="Tabbar">${TabLinks()}</nav>
             <a class="Place" href="/cinemas">
                 <span class="Place-city" data-city>${cinema.ville}</span>

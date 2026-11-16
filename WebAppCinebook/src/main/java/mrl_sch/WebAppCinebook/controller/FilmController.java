@@ -65,6 +65,8 @@ public class FilmController {
             redirectAttributes.addFlashAttribute("error", "Vous avez déjà donné votre avis sur ce film");
         } catch (FeignException.BadRequest e) {
             redirectAttributes.addFlashAttribute("error", "Avis invalide : note de 1 à 5, 500 caractères maximum");
+        } catch (FeignException e) {
+            redirectAttributes.addFlashAttribute("error", "Le service des avis est indisponible, réessayez plus tard");
         }
         return "redirect:/film/" + id;
     }

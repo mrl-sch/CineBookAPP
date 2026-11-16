@@ -5,11 +5,13 @@
 <th:block th:fragment="footer">
     <footer class="Footer">
         <img class="Footer-logo" th:src="@{/img/Cinebook.png}" alt="Cinebook">
-        <nav class="Footer-links" aria-label="Liens légaux">
-            <a class="Footer-link" th:href="@{/mentions-legales}">Mentions légales</a>
-            <a class="Footer-link" th:href="@{/cgu}">CGU</a>
-            <a class="Footer-link" th:href="@{/confidentialite}">Confidentialité</a>
-            <button class="Footer-link" type="button" id="cookieSettings">Gérer les cookies</button>
+        <nav aria-label="Liens légaux">
+            <ul class="Footer-links">
+                <li class="Footer-item"><a class="Footer-link" th:href="@{/mentions-legales}">Mentions légales</a></li>
+                <li class="Footer-item"><a class="Footer-link" th:href="@{/cgu}">CGU</a></li>
+                <li class="Footer-item"><a class="Footer-link" th:href="@{/confidentialite}">Confidentialité</a></li>
+                <li class="Footer-item"><button class="Footer-link" type="button" id="cookieSettings">Gérer les cookies</button></li>
+            </ul>
         </nav>
         <p class="Footer-copy">© 2026 Cinebook</p>
     </footer>

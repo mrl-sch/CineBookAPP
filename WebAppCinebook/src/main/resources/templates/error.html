@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinebook - Erreur</title>
+    <link rel="stylesheet" th:href="@{/css/style-user.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="error">
+<main>
+    <section class="Error" th:switch="${status}">
+        <p class="Error-code" th:text="${status}">500</p>
+
+        <th:block th:case="404">
+            <h1 class="Error-title">Page introuvable</h1>
+            <p class="Error-text">Cette page n'existe pas ou le film a été retiré de l'affiche.</p>
+        </th:block>
+
+        <th:block th:case="403">
+            <h1 class="Error-title">Accès refusé</h1>
+            <p class="Error-text">Vous n'avez pas les droits pour accéder à cette page.</p>
+        </th:block>
+
+        <th:block th:case="503">
+            <h1 class="Error-title">Service indisponible</h1>
+            <p class="Error-text">Un de nos services ne répond pas pour le moment. Réessayez dans quelques instants.</p>
+        </th:block>
+
+        <th:block th:case="*">
+            <h1 class="Error-title">Une erreur est survenue</h1>
+            <p class="Error-text">Quelque chose s'est mal passé de notre côté. Réessayez plus tard.</p>
+        </th:block>
+
+        <div class="Error-actions">
+            <a class="Btn sky" th:href="@{/}">Retour à l'accueil</a>
+            <a class="Btn" th:href="@{/film}">Voir les films</a>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+<script th:src="@{/js/tabbar.js}"></script>
+</body>
+</html>

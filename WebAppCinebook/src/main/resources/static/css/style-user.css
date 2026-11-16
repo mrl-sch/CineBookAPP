@@ -48,6 +48,9 @@ button:focus-visible {
   background-color: #0B0B0F;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
+.Topbar-home {
+  display: flex;
+}
 .Topbar-logo {
   width: 130px;
 }
@@ -105,7 +108,10 @@ button:focus-visible {
   background-color: #15151A;
 }
 .Tabbar-link {
+  display: flex;
   flex: 1;
+  align-items: center;
+  justify-content: center;
   padding: 6px 0;
   font-size: 13px;
   text-align: center;
@@ -115,6 +121,27 @@ button:focus-visible {
 .Tabbar-link.active {
   color: #AAD4E9;
   font-weight: 600;
+}
+.Tabbar-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.Tabbar-label {
+  display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .Tabbar-icon {
+    display: none;
+  }
+  .Tabbar-label {
+    display: inline;
+  }
 }
 
 @media screen and (min-width: 992px) {
@@ -475,13 +502,22 @@ button:focus-visible {
   border-radius: 12px;
   background: linear-gradient(135deg, rgba(170, 212, 233, 0.18) 0%, rgba(93, 140, 163, 0.1) 100%);
 }
+.Hero-media {
+  display: block;
+  flex-shrink: 0;
+}
 .Hero-poster {
+  display: block;
   flex-shrink: 0;
   width: 110px;
   aspect-ratio: 2/3;
   object-fit: cover;
   border-radius: 8px;
   background-color: #15151A;
+}
+.Hero-media:hover .Hero-poster {
+  outline: 2px solid #AAD4E9;
+  outline-offset: 2px;
 }
 .Hero-body {
   display: flex;
@@ -1014,6 +1050,71 @@ button:focus-visible {
   color: rgba(219, 219, 219, 0.6);
 }
 
+.Stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 12px 0 0;
+}
+.Stars.small {
+  margin-top: 6px;
+}
+.Stars-star {
+  font-size: 22px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.15);
+}
+.Stars-star.full {
+  color: #F0B429;
+}
+.Stars.small .Stars-star {
+  font-size: 15px;
+}
+.Stars-text {
+  margin-left: 10px;
+  font-size: 14px;
+  color: #DBDBDB;
+}
+
+.Rating {
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+.Rating .Form-label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+}
+.Rating-stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.Rating-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.Rating-star {
+  font-size: 34px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.Rating-star:hover,
+.Rating-star:hover ~ .Rating-star,
+.Rating-input:checked ~ .Rating-star {
+  color: #F0B429;
+}
+.Rating-input:focus-visible + .Rating-star {
+  outline: 2px solid #AAD4E9;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .Showtimes-group {
   margin-top: 22px;
 }
@@ -1431,14 +1532,49 @@ button:focus-visible {
     margin-bottom: 40px;
   }
 }
-.Footer {
+.Error {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 70px 20px 0;
+  text-align: center;
+}
+.Error-code {
+  margin: 0;
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(135deg, #AAD4E9, #5D8CA3);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.Error-title {
+  margin: 20px 0 0;
+  font-size: 24px;
+}
+.Error-text {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #DBDBDB;
+}
+.Error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.Footer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   padding: 30px 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  text-align: center;
   background-color: #0B0B0F;
 }
 .Footer-logo {
@@ -1446,16 +1582,21 @@ button:focus-visible {
   opacity: 0.8;
 }
 .Footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.Footer-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .Footer-link {
-  padding: 0;
+  display: block;
+  width: 100%;
+  padding: 14px 0;
   border: none;
   font-family: "Work Sans", Arial, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
+  text-align: left;
   color: #DBDBDB;
   background: none;
   text-decoration: none;
@@ -1536,8 +1677,20 @@ button:focus-visible {
 @media screen and (min-width: 992px) {
   .Footer {
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
     padding: 30px 40px;
+  }
+  .Footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .Footer-item {
+    border: none;
+  }
+  .Footer-link {
+    padding: 0;
+    font-size: 13px;
   }
   .Cookie {
     right: 24px;

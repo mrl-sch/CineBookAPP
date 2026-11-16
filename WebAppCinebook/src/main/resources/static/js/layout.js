@@ -20,7 +20,7 @@ const page = document.body.dataset.page;
 function NavLinks() {
     return NAV[role].map(function (link) {
         const state = link.page === page ? " active" : "";
-        return `<a href="${link.page}.html" class="Sidebar-link${state}">
+        return `<a href="${link.page}" class="Sidebar-link${state}">
                     <img src="${BASE}img/${link.icon}" alt="" class="Sidebar-icon">${link.label}
                 </a>`;
     }).join("");
@@ -37,7 +37,7 @@ function BuildSidebar() {
 
             <nav class="Sidebar-nav">${NavLinks()}</nav>
 
-            <a class="Sidebar-user${page === "parametres" ? " active" : ""}" th:href="@{/parametres}">
+            <a class="Sidebar-user${page === "parametres" ? " active" : ""}" href="parametres">
                 <figure class="Sidebar-avatar">
                     <img src="${BASE}img/Avatar.png" alt="">
                 </figure>

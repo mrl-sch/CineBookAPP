@@ -20,7 +20,10 @@
         </section>
 
         <section class="Hero" th:if="${!#lists.isEmpty(movies)}" th:with="featured=${movies[0]}">
-            <img class="Hero-poster" th:src="${featured.posterUrl} ?: @{/img/poster.svg}" alt="">
+            <a class="Hero-media" th:href="@{/film/{id}(id=${featured.id})}">
+                <img class="Hero-poster" th:src="${featured.posterUrl} ?: @{/img/poster.svg}"
+                     th:alt="'Affiche de ' + ${featured.title}">
+            </a>
             <div class="Hero-body">
                 <span class="Hero-tag">À la une</span>
                 <h2 class="Hero-title" th:text="${featured.title}">Titre</h2>

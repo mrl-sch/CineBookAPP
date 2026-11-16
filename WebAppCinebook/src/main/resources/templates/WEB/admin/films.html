@@ -13,46 +13,22 @@
     <main class="Main">
         <div class="Main-Page-header">
             <h1 class="Page-title">Films</h1>
-            <span class="Page-count">4 films</span>
+            <span class="Page-count" th:text="${#lists.size(allFilms)} + ' films'">4 films</span>
             <button class="Btn primary Page-action"><span class="Btn-icon">+</span>Ajouter un film</button>
         </div>
 
         <section class="List">
-            <article class="Card">
-                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche de Dune : Deuxième partie">
+            <article class="Card" th:each="movie : ${allFilms}">
+                <img class="Card-poster" th:src="${movie.posterUrl} ?: @{/img/poster.svg}"
+                     th:alt="'Affiche de ' + ${movie.title}">
                 <div class="Card-body">
-                    <h3 class="Card-title">Dune : Deuxième partie</h3>
-                    <p class="Card-meta">2h46 · Science-fiction · 2024</p>
+                    <h3 class="Card-title" th:text="${movie.title}">Titre</h3>
+                    <p class="Card-meta" th:if="${movie.duration != null}"
+                       th:text="${movie.duration / 60} + 'h' + ${#numbers.formatInteger(movie.duration % 60, 2)}">2h46</p>
                 </div>
-                <span class="Card-status active">Disponible</span>
             </article>
 
-            <article class="Card">
-                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche du Comte de Monte-Cristo">
-                <div class="Card-body">
-                    <h3 class="Card-title">Le Comte de Monte-Cristo</h3>
-                    <p class="Card-meta">2h58 · Aventure · 2024</p>
-                </div>
-                <span class="Card-status active">Disponible</span>
-            </article>
-
-            <article class="Card">
-                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche de Vice-versa 2">
-                <div class="Card-body">
-                    <h3 class="Card-title">Vice-versa 2</h3>
-                    <p class="Card-meta">1h36 · Animation · 2024</p>
-                </div>
-                <span class="Card-status active">Disponible</span>
-            </article>
-
-            <article class="Card">
-                <img class="Card-poster" th:src="@{/img/poster.svg}" alt="Affiche de La Petite Vadrouille">
-                <div class="Card-body">
-                    <h3 class="Card-title">La Petite Vadrouille</h3>
-                    <p class="Card-meta">1h33 · Comédie · Œuvre indépendante</p>
-                </div>
-                <span class="Card-status inactive">Retiré</span>
-            </article>
+            <p th:if="${#lists.isEmpty(allFilms)}">Aucun film.</p>
         </section>
     </main>
 
