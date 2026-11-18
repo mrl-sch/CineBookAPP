@@ -6,26 +6,13 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: CineBook
-      MYSQL_USER: sacha
-      MYSQL_PASSWORD: ${DB_PASSWORD}
     ports:
       - "3308:3306"
-
-  consul:
-    image: hashicorp/consul:1.17
-    container_name: consul
-    ports:
-      - "8500:8500"
-    command: "agent -dev -client=0.0.0.0"
     healthcheck:
-      test: "curl --fail --silent localhost:8500/v1/status/leader | grep . || exit 1"
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 10s
-    extends:
-      file: common-config.yml
-      service: network-deploy-service
 
   mongo:
     image: mongo:7
@@ -36,8 +23,69 @@ services:
     volumes:
       - mongo-data:/data/db
 
+  consul:
+    image: hashicorp/consul:1.17
+    container_name: consul
+    ports:
+      - "8500:8500"
+    command: "agent -dev -client=0.0.0.0"
+
+  authms:
+    image: cinebook/authms:latest
+    restart: on-failure
+    depends_on:
+      mysql:
+        condition: service_healthy
+      consul:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/CineBook
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_CLOUD_CONSUL_HOST: consul
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  catalogms:
+    image: cinebook/catalogms:latest
+    restart: on-failure
+    depends_on:
+      - authms
+    environment:
+      SPRING_CLOUD_CONSUL_HOST: consul
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  reservationms:
+    image: cinebook/reservationms:latest
+    restart: on-failure
+    depends_on:
+      - authms
+    environment:
+      SPRING_CLOUD_CONSUL_HOST: consul
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  reviewms:
+    image: cinebook/reviewms:latest
+    restart: on-failure
+    depends_on:
+      - mongo
+      - consul
+    environment:
+      SPRING_MONGODB_HOST: mongo
+      SPRING_CLOUD_CONSUL_HOST: consul
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  webapp:
+    image: cinebook/webapp:latest
+    restart: on-failure
+    depends_on:
+      - catalogms
+      - reservationms
+      - reviewms
+    ports:
+      - "8090:8090"
+    environment:
+      SPRING_CLOUD_CONSUL_HOST: consul
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
 volumes:
   mongo-data:
-
-networks:
-  cinebook:
